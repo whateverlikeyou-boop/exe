@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PPT Updater</title>
+<style>body{font:18px/1.6 sans-serif;background:#060a12;color:#e9f1ff;text-align:center;padding:15vh 6vw}input{margin:2em 0;font-size:1em}</style></head><body>
+<h2>PPT Updater</h2><p>Apni original PPT wali .html file select kar. Nayi file download ho jayegi.</p>
+<input type="file" id="f" accept=".html,.htm"><p id="m"></p>
+<script>
+function finale(){
+const sl=S[N-1],c=document.createElement('canvas');c.id='act';sl.appendChild(c);
+const x=c.getContext('2d');let t0=0,w,h,deb=null;
+function draw(now){requestAnimationFrame(draw);
+if(!sl.classList.contains('on')){t0=0;return}
+if(!t0){t0=now;deb=null;w=c.width=innerWidth;h=c.height=innerHeight}
+const t=(now-t0)/1000,cx=w/2,cy=h*.55;x.clearRect(0,0,w,h);x.save();
+if(t>2&&t<2.8){const k=(2.8-t)*28;x.translate((Math.random()-.5)*k,(Math.random()-.5)*k)}
+if(t<2){
+ const p=Math.max(0,(t-.6)/1.4),q=p*p,mx=w+(cx-w)*q,my=(cy+60)*q-60,r=110-30*t;
+ x.strokeStyle='#ff3d3d';x.lineWidth=2;x.beginPath();x.arc(cx,cy,r,0,6.283);
+ x.moveTo(cx-r-20,cy);x.lineTo(cx+r+20,cy);x.moveTo(cx,cy-r-20);x.lineTo(cx,cy+r+20);x.stroke();
+ x.strokeStyle='#ff9a3c';x.lineWidth=16;x.lineCap='round';x.beginPath();x.moveTo(mx,my);x.lineTo(mx+w*.2*p,my-h*.25*p);x.stroke();
+ x.fillStyle='#fff';x.shadowColor='#ff7a1a';x.shadowBlur=50;x.beginPath();x.arc(mx,my,14+p*12,0,6.283);x.fill();
+}else{
+ if(!deb)deb=Array.from({length:220},()=>{const a=Math.random()*6.283,v=3+Math.random()*16;
+  return{x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,l:1,c:['#fff','#ffd166','#ff7a1a','#ff3d3d'][Math.random()*4|0]}});
+ x.globalCompositeOperation='lighter';
+ for(let i=0;i<3;i++){const p=(t-2-i*.18)/1.3;if(p>0&&p<1){x.strokeStyle=`rgba(255,190,110,${1-p})`;x.lineWidth=14*(1-p)+1;x.beginPath();x.ellipse(cx,cy,p*w*.8,p*w*.35,0,0,6.283);x.stroke()}}
+ for(const d of deb){if(d.l<=0)continue;x.globalAlpha=d.l;x.strokeStyle=d.c;x.lineWidth=3;x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x-d.vx*2,d.y-d.vy*2);x.stroke();
+  d.x+=d.vx;d.y+=d.vy;d.vx*=.97;d.vy=d.vy*.97+.18;d.l-=.011}
+ x.globalAlpha=1;
+ if(t>3&&t%1.7<.12){let lx=Math.random()*w,ly=0;x.strokeStyle='#bfe6ff';x.lineWidth=2.5;x.beginPath();x.moveTo(lx,0);
+  while(ly<h*.8){lx+=(Math.random()-.5)*90;ly+=30+Math.random()*40;x.lineTo(lx,ly)}x.stroke()}
+}
+x.restore();
+if(t>=2&&t<2.5){x.fillStyle=`rgba(255,255,255,${1-(t-2)*2})`;x.fillRect(0,0,w,h)}
+const bh=h*.09*Math.min(1,t*2);x.fillStyle='#000';x.fillRect(0,0,w,bh);x.fillRect(0,h-bh,w,bh)}
+requestAnimationFrame(draw)}
+
+const css='<style>#act{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.on .ty .ch{animation-delay:calc(2.4s + var(--d)*.07s),calc(4.2s + var(--d)*.12s)}</style>';
+const m=document.getElementById('m');
+document.getElementById('f').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ let s=await file.text();
+ const k=s.indexOf('>Revision</p>'),a=s.lastIndexOf('<section',k),b=s.indexOf('</section>',k),end=s.lastIndexOf('</body>');
+ if(k<0||a<0||b<0||end<0){m.textContent='Ye sahi original file nahi lag rahi.';return}
+ const add=css+'<scr'+'ipt>('+finale+')()</scr'+'ipt>';
+ s=s.slice(0,end)+add+s.slice(end);
+ s=s.slice(0,a)+s.slice(b+10);
+ s=s.replace(/\['Rupesh','Revision table[^\]]*\],/,'');
+ const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([s],{type:'text/html'}));
+ l.download='sensors_final.html';l.click();
+ m.textContent='Ho gaya! sensors_final.html download ho gayi.';
+};
+</script></body></html>
