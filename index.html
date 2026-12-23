@@ -3,92 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Classification of Sensors — DOOM EDITION</title>
+<title>Classification of Sensors</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#040806;--ink:#eef5f2;--mut:#8fa89d;
-  --ac:#00ff88;--cy:#8fd8ff;--am:#e8c98a;--mg:#c9a7ff;
-  --card:rgba(255,255,255,.045);--ln:rgba(255,255,255,.12);
+  --bg:#030605;--ink:#edf5f2;--mut:#8ca39a;
+  --ac:#00ff88;--sil:#c8d6dc;--am:#e8c98a;--mg:#9be8ff;
+  --card:rgba(12,20,17,.58);--ln:rgba(200,214,220,.14);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 clamp(14px,1.4vw,19px)/1.52 Manrope,sans-serif;cursor:none}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 clamp(14px,1.38vw,19px)/1.52 Manrope,sans-serif}
+@media(pointer:fine){html,body,button,a,.dots i{cursor:none!important}}
+
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-#bg{z-index:0}#fx{z-index:50}
-#glow{position:fixed;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,var(--ac),transparent 65%);opacity:.16;z-index:1;pointer-events:none;transition:background .6s}
-.aur{position:fixed;inset:-20%;z-index:0;opacity:.75;background:radial-gradient(42% 42% at 20% 28%,rgba(0,255,136,.18),transparent),radial-gradient(38% 38% at 80% 72%,rgba(232,201,138,.12),transparent);animation:aur 14s ease-in-out infinite alternate;transition:background .8s}
-@keyframes aur{to{transform:translate(4%,-3%) rotate(8deg) scale(1.1)}}
-body::after{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(125% 95% at 50% 45%,transparent 50%,rgba(0,0,0,.72))}
+#bg{z-index:0}#fx{z-index:60}
 
-/* Top Bar & Marvel HUD Badge */
-#bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--ac),#fff,var(--am));z-index:40;width:0;transition:width .7s;box-shadow:0 0 18px var(--ac)}
-#mvBadge{position:fixed;top:2.2vh;right:3vw;z-index:35;font:700 .68em Unbounded,sans-serif;letter-spacing:.12em;padding:.45em 1.1em;border-radius:99px;border:1px solid var(--ac);background:rgba(4,10,8,.82);color:var(--ac);backdrop-filter:blur(10px);text-transform:uppercase;box-shadow:0 0 22px rgba(0,255,136,.25);transition:all .5s}
+/* Volumetric Dark Smoke & Lighting */
+.smoke{position:fixed;inset:-25%;z-index:1;pointer-events:none;opacity:.55;
+  background:radial-gradient(45% 40% at 22% 85%,rgba(0,255,136,.16),transparent 70%),
+             radial-gradient(40% 38% at 80% 25%,rgba(200,214,220,.09),transparent 70%),
+             radial-gradient(50% 45% at 50% 100%,rgba(0,110,60,.22),transparent 72%);
+  animation:smokeDrift 18s ease-in-out infinite alternate}
+@keyframes smokeDrift{to{transform:translate(4%,-3%) scale(1.08) rotate(3deg)}}
+body::after{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(120% 95% at 50% 45%,transparent 48%,rgba(0,0,0,.78))}
 
-/* Cinematic Stage & Heavy 3D Transitions */
+#glow{position:fixed;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,136,.14),transparent 65%);z-index:1;pointer-events:none}
+#bar{position:fixed;top:0;left:0;height:2.5px;background:linear-gradient(90deg,#00ff88,#c8d6dc,#00ff88);z-index:40;width:0;transition:width .7s;box-shadow:0 0 14px rgba(0,255,136,.7)}
+
+/* 3D Stage & Advanced Slide Transitions */
 .stage{position:fixed;inset:0;z-index:2;perspective:1600px}
-.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:5.5vh 7.5vw;opacity:0;visibility:hidden;filter:blur(16px);transition:transform 1.05s cubic-bezier(.16,.84,.24,1),opacity .6s ease,filter .75s ease,visibility 0s linear 1.05s;backface-visibility:visible}
-.slide.on{opacity:1;visibility:visible;transform:none!important;filter:none!important;transition:transform 1.05s cubic-bezier(.16,.84,.24,1),opacity .6s ease .05s,filter .75s ease,visibility 0s;z-index:2}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:5.5vh 7.5vw 8vh;opacity:0;visibility:hidden;filter:blur(14px);transition:transform 1s cubic-bezier(.16,.84,.24,1),opacity .6s ease,filter .75s ease,visibility 0s linear 1s;backface-visibility:visible}
+.slide.on{opacity:1;visibility:visible;transform:none!important;filter:none!important;transition:transform 1s cubic-bezier(.16,.84,.24,1),opacity .6s ease .05s,filter .75s ease,visibility 0s;z-index:2}
 .slide>*{will-change:transform}
-.r{opacity:0;transform:translateY(38px) skewY(2.5deg);transition:all .75s cubic-bezier(.2,.8,.2,1)}
-.on .r{opacity:1;transform:none;transition-delay:calc(.2s + var(--i,0)*.08s)}
+.r{opacity:0;transform:translateY(34px) translateZ(-40px);transition:all .75s cubic-bezier(.2,.8,.2,1)}
+.on .r{opacity:1;transform:none;transition-delay:calc(.18s + var(--i,0)*.07s)}
 
 /* Typography */
 h1,h2,h3{font-family:Unbounded,sans-serif;line-height:1.06}
-h1{font-size:clamp(32px,5.6vw,84px);font-weight:900;letter-spacing:-.035em;background:linear-gradient(100deg,#fff 22%,var(--ac) 58%,var(--am));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:sh 5s linear infinite;filter:drop-shadow(0 0 24px rgba(0,255,136,.25))}
-h2{font-size:clamp(24px,3.6vw,54px);font-weight:800;letter-spacing:-.03em;margin-bottom:2.8vh;color:#fff;text-shadow:0 0 28px rgba(0,0,0,.6)}
-h3{font-weight:700;letter-spacing:-.01em;font-size:1.1em;margin-bottom:.45em;color:var(--ac)}
-@keyframes sh{to{background-position:-200% 0}}
-.tag{font:700 .78em Unbounded,sans-serif;color:var(--am);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1vh}
-.sub{color:var(--mut);font-size:1.15em;max-width:36em;margin-top:1.5vh}
+h1{font-size:clamp(32px,5.4vw,82px);font-weight:900;letter-spacing:-.035em;background:linear-gradient(105deg,#ffffff 15%,#c8d6dc 48%,#00ff88 82%,#ffffff);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:220%;animation:sh 6s linear infinite;filter:drop-shadow(0 6px 26px rgba(0,255,136,.22))}
+h2{font-size:clamp(24px,3.5vw,52px);font-weight:800;letter-spacing:-.03em;margin-bottom:2.6vh;color:#f2f8f5;text-shadow:0 4px 24px rgba(0,0,0,.65)}
+h3{font-weight:700;letter-spacing:-.01em;font-size:1.08em;margin-bottom:.45em;color:var(--ac)}
+@keyframes sh{to{background-position:-220% 0}}
+.tag{font:700 .75em Unbounded,sans-serif;color:var(--sil);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1vh;opacity:.85}
+.sub{color:var(--mut);font-size:1.12em;max-width:38em;margin-top:1.4vh}
 
-/* 3D Metallic Cards */
-.grid{display:grid;gap:1.5vw;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.card{border-radius:20px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(150deg,rgba(255,255,255,.085),rgba(255,255,255,.018));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 28px 55px -25px rgba(0,0,0,.85);padding:1.45em;backdrop-filter:blur(14px);position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .22s ease-out,border-color .3s,box-shadow .3s}
-.card:hover{border-color:var(--ac);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 50px -15px rgba(0,0,0,.9),0 0 28px rgba(0,255,136,.18)}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.16),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+/* Metallic 3D Cards */
+.grid{display:grid;gap:1.4vw;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{border-radius:18px;border:1px solid var(--ln);background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(6,12,10,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 26px 52px -24px rgba(0,0,0,.9);padding:1.4em;backdrop-filter:blur(14px);position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .2s ease-out,border-color .3s,box-shadow .3s}
+.card:hover{border-color:rgba(0,255,136,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 20px 50px -15px rgba(0,0,0,.95),0 0 26px rgba(0,255,136,.16)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(0,255,136,.16),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
 .card:hover::before{opacity:1}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.12) 50%,transparent 60%);transform:translateX(-120%);transition:transform .75s;pointer-events:none}
-.card:hover::after{transform:translateX(120%)}
-.card.hot{border-color:rgba(232,201,138,.4)}.card.hot h3{color:var(--am)}
+.card.hot{border-color:rgba(232,201,138,.32)}.card.hot h3{color:var(--am)}
 .card.pink h3{color:var(--mg)}
 
 ul{list-style:none}
-li{padding:.26em 0 .26em 1.35em;position:relative}
-li::before{content:"";position:absolute;left:0;top:.8em;width:.55em;height:.55em;border-radius:50%;background:var(--ac);box-shadow:0 0 12px var(--ac)}
-.hot li::before{background:var(--am);box-shadow:0 0 12px var(--am)}
-.pink li::before{background:var(--mg);box-shadow:0 0 12px var(--mg)}
-.chip{display:inline-block;padding:.35em .9em;border:1px solid rgba(255,255,255,.16);border-radius:99px;margin:.25em .3em .25em 0;background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.02));backdrop-filter:blur(10px);font-weight:600;box-shadow:0 0 14px rgba(0,0,0,.35)}
-.big{font-family:Unbounded;font-size:2.1em;font-weight:900;color:var(--am);line-height:1}
+li{padding:.25em 0 .25em 1.35em;position:relative}
+li::before{content:"";position:absolute;left:0;top:.78em;width:.5em;height:.5em;border-radius:50%;background:var(--ac);box-shadow:0 0 10px var(--ac)}
+.hot li::before{background:var(--am);box-shadow:0 0 10px var(--am)}
+.pink li::before{background:var(--mg);box-shadow:0 0 10px var(--mg)}
+.chip{display:inline-block;padding:.34em .9em;border:1px solid rgba(200,214,220,.2);border-radius:99px;margin:.25em .3em .25em 0;background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(4,12,9,.5));backdrop-filter:blur(10px);font-weight:600;font-size:.9em}
+.big{font-family:Unbounded;font-size:2em;font-weight:900;color:var(--am);line-height:1}
 
 /* Flow & Waves */
-.flow{display:flex;align-items:center;gap:.6vw;flex-wrap:wrap;margin-bottom:2.8vh;position:relative}
-.flow::after{content:"";position:absolute;top:50%;left:0;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 0 22px 6px var(--ac);animation:trav 3.6s ease-in-out infinite;pointer-events:none}
-@keyframes trav{from{left:0}to{left:calc(100% - 14px)}}
-.node{flex:1;min-width:130px;text-align:center;padding:1em .6em;border-radius:14px;border:1px solid var(--ac);background:rgba(0,255,136,.07);font-weight:800;animation:pu 2.4s ease-in-out infinite;animation-delay:calc(var(--k)*.4s)}
+.flow{display:flex;align-items:center;gap:.6vw;flex-wrap:wrap;margin-bottom:2.6vh;position:relative}
+.flow::after{content:"";position:absolute;top:50%;left:0;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;box-shadow:0 0 18px 5px var(--ac);animation:trav 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes trav{from{left:0}to{left:calc(100% - 12px)}}
+.node{flex:1;min-width:130px;text-align:center;padding:1em .6em;border-radius:14px;border:1px solid rgba(0,255,136,.45);background:rgba(0,255,136,.06);font-weight:800;animation:pu 2.6s ease-in-out infinite;animation-delay:calc(var(--k)*.4s)}
 .node small{display:block;font-weight:600;color:var(--mut);font-size:.7em;margin-top:.3em}
-.arrow{color:var(--ac);font-size:1.6em;animation:mv 1s ease-in-out infinite alternate}
-@keyframes pu{50%{box-shadow:0 0 28px rgba(0,255,136,.45);transform:scale(1.04)}}
-@keyframes mv{to{transform:translateX(6px)}}
-svg.wave{width:100%;height:86px;margin:.5em 0}
-svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:600;animation:dr 3s linear infinite}
+.arrow{color:var(--ac);font-size:1.5em}
+@keyframes pu{50%{box-shadow:0 0 24px rgba(0,255,136,.35);transform:scale(1.03)}}
+svg.wave{width:100%;height:84px;margin:.5em 0}
+svg.wave path{fill:none;stroke-width:2.8;stroke-dasharray:600;stroke-dashoffset:600;animation:dr 3s linear infinite}
 @keyframes dr{to{stroke-dashoffset:-600}}
 
 /* Cover & Orbit */
 .cover{display:grid;grid-template-columns:1.3fr 1fr;gap:4vw;align-items:center}
-.orbit{position:relative;width:100%;max-width:410px;aspect-ratio:1;justify-self:center}
-.orbit .rg1,.orbit .rg2{position:absolute;border-radius:50%;border:1px dashed rgba(0,255,136,.35)}.rg1{inset:0}.rg2{inset:24%;border-style:solid;border-color:rgba(232,201,138,.35)}
-.core{position:absolute;inset:34%;border-radius:50%;display:grid;place-content:center;text-align:center;font:800 1.15em Unbounded;background:radial-gradient(circle at 30% 30%,rgba(0,255,136,.35),rgba(4,20,14,.6));border:1.5px solid var(--ac);box-shadow:0 0 70px rgba(0,255,136,.4)}
+.orbit{position:relative;width:100%;max-width:400px;aspect-ratio:1;justify-self:center}
+.orbit .rg1,.orbit .rg2{position:absolute;border-radius:50%;border:1px dashed rgba(0,255,136,.32)}.rg1{inset:0}.rg2{inset:24%;border-style:solid;border-color:rgba(200,214,220,.28)}
+.core{position:absolute;inset:34%;border-radius:50%;display:grid;place-content:center;text-align:center;font:800 1.1em Unbounded;background:radial-gradient(circle at 30% 30%,rgba(0,255,136,.28),rgba(4,14,10,.75));border:1.5px solid rgba(0,255,136,.65);box-shadow:0 0 60px rgba(0,255,136,.3)}
 .core small{font:600 .55em Manrope;color:#c8ffe5}
-.ob{position:absolute;inset:0;animation:spin 24s linear infinite}.ob>i{position:absolute;inset:0;transform:rotate(var(--a))}
-.ob>i>b{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:.45em .9em;border-radius:99px;font:600 .78em Manrope;white-space:nowrap;background:linear-gradient(150deg,rgba(0,255,136,.18),rgba(4,16,12,.75));border:1px solid rgba(0,255,136,.4);backdrop-filter:blur(8px);animation:cs 24s linear infinite}
+.ob{position:absolute;inset:0;animation:spin 26s linear infinite}.ob>i{position:absolute;inset:0;transform:rotate(var(--a))}
+.ob>i>b{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:.42em .88em;border-radius:99px;font:600 .78em Manrope;white-space:nowrap;background:linear-gradient(150deg,rgba(0,255,136,.15),rgba(4,12,9,.82));border:1px solid rgba(0,255,136,.35);backdrop-filter:blur(8px);animation:cs 26s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes cs{from{transform:translate(-50%,-50%) rotate(calc(-1*var(--a)))}to{transform:translate(-50%,-50%) rotate(calc(-1*var(--a) - 360deg))}}
-
-/* Marvel Background Props */
-.portal-ring{position:absolute;right:3vw;top:12vh;width:min(32vw,340px);aspect-ratio:1;border-radius:50%;border:3px dashed #ff9900;box-shadow:0 0 45px #ff6600,inset 0 0 35px #ff9900;opacity:.28;animation:spin 12s linear infinite;pointer-events:none;z-index:-1}
-.portal-ring::after{content:"";position:absolute;inset:12%;border-radius:50%;border:2px dotted #ffd24c;animation:spin 8s linear infinite reverse}
-.hud-ring{position:absolute;right:4vw;bottom:9vh;width:min(28vw,310px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(0,229,255,.35);box-shadow:0 0 35px rgba(0,229,255,.22);opacity:.28;animation:spin 20s linear infinite;pointer-events:none;z-index:-1}
-.hud-ring::before{content:"";position:absolute;inset:16%;border-radius:50%;border:3px dashed rgba(0,229,255,.5);animation:spin 11s linear infinite reverse}
 
 /* Diagrams, Images & Quiz */
 .im{display:block;width:100%;height:14vh;object-fit:contain;background:#eef3f9;border-radius:14px;margin-bottom:.8em;padding:.3em}
@@ -98,80 +95,72 @@ svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:60
 .dg text{fill:#e9f1ff;font:600 9px Manrope,sans-serif}.dg text.m{fill:#8fa1bf;font-size:7.5px}
 .tree{width:100%;max-height:50vh}
 .tree text{fill:#e9f1ff;font:600 11px Manrope,sans-serif}.tree .ex{fill:#8fa1bf;font-size:9px;font-weight:600}
-.tree rect{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.25)}.tree .root rect{fill:rgba(0,255,136,.18);stroke:#00ff88}.tree .l1 rect{stroke:#8fd8ff}.tree .l2 rect{stroke:#e8c98a}
-.tl{fill:none;stroke:rgba(0,255,136,.5);stroke-width:1.5;stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1s ease}
-.on .tl{stroke-dashoffset:0;transition-delay:calc(.45s + var(--i)*.09s)}
-.tn{opacity:0;transition:opacity .7s ease}.on .tn{opacity:1;transition-delay:calc(.55s + var(--i)*.1s)}
-.q button{display:block;width:100%;margin:.5em 0;padding:.7em 1em;border-radius:12px;border:1px solid var(--ln);background:rgba(255,255,255,.05);color:var(--ink);font:600 1em Manrope;text-align:left;cursor:none;transition:.25s}
+.tree rect{fill:rgba(255,255,255,.05);stroke:rgba(200,214,220,.25)}.tree .root rect{fill:rgba(0,255,136,.16);stroke:#00ff88}.tree .l1 rect{stroke:#c8d6dc}.tree .l2 rect{stroke:#e8c98a}
+.tl{fill:none;stroke:rgba(0,255,136,.45);stroke-width:1.5;stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1s ease}
+.on .tl{stroke-dashoffset:0;transition-delay:calc(.4s + var(--i)*.09s)}
+.tn{opacity:0;transition:opacity .7s ease}.on .tn{opacity:1;transition-delay:calc(.5s + var(--i)*.1s)}
+.q button{display:block;width:100%;margin:.5em 0;padding:.7em 1em;border-radius:12px;border:1px solid var(--ln);background:rgba(255,255,255,.04);color:var(--ink);font:600 1em Manrope;text-align:left;transition:.25s}
 .q button:hover{border-color:var(--ac);transform:translateX(6px)}
-.q button.ok{background:rgba(0,255,136,.25);border-color:#00ff88;animation:pu .6s}
-.q button.no{background:rgba(255,61,107,.24);border-color:#ff3d6b;animation:shk .4s}
-@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.q button.ok{background:rgba(0,255,136,.24);border-color:#00ff88}
+.q button.no{background:rgba(255,70,100,.22);border-color:#ff4664;animation:shk .35s}
+@keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 
-/* ========== DR. DOOM 3D FINALE SLIDE ========== */
-.doom-slide{align-items:center;text-align:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(0,255,136,.2),rgba(5,18,12,.94) 55%,#020604 100%)}
-.doom-aura{position:absolute;left:50%;top:42%;width:60vmin;height:60vmin;margin:-30vmin;border-radius:50%;background:radial-gradient(circle,rgba(0,255,136,.32),rgba(12,90,48,.12) 50%,transparent 72%);filter:blur(20px);animation:doomPulse 3.2s ease-in-out infinite;z-index:-2}
-@keyframes doomPulse{0%,100%{transform:scale(.95);opacity:.75}50%{transform:scale(1.2);opacity:1}}
-.doom-ring{position:absolute;left:50%;top:42%;width:52vmin;height:52vmin;margin:-26vmin;border-radius:50%;border:2px dashed rgba(0,255,136,.45);animation:spin 22s linear infinite;z-index:-1;pointer-events:none;box-shadow:0 0 40px rgba(0,255,136,.2)}
-.doom-ring.r2{width:68vmin;height:68vmin;margin:-34vmin;border:1px solid rgba(232,201,138,.28);animation:spin 34s linear infinite reverse}
-.doom-ring.r3{width:38vmin;height:38vmin;margin:-19vmin;border:2px dotted rgba(210,255,230,.4);animation:spin 14s linear infinite}
-.doom-wrap{position:relative;width:min(32vh,260px);height:min(34vh,280px);margin:0 auto 1.2vh;transform-style:preserve-3d;animation:doomFloat 4s ease-in-out infinite;filter:drop-shadow(0 0 36px rgba(0,255,136,.55))}
-@keyframes doomFloat{0%,100%{transform:translateY(0) rotateY(-8deg) rotateX(4deg)}50%{transform:translateY(-14px) rotateY(8deg) rotateX(-4deg)}}
-.doom-svg{width:100%;height:100%;overflow:visible}
-.doom-eye{fill:#c4ffe2;filter:drop-shadow(0 0 10px #00ff88) drop-shadow(0 0 22px #00ff88);animation:eyeGlow 1.8s ease-in-out infinite alternate}
-@keyframes eyeGlow{from{opacity:.75;transform:scale(.95)}to{opacity:1;transform:scale(1.08)}}
-.doom-scan{animation:scanDown 2.8s linear infinite;opacity:.5}
-@keyframes scanDown{0%{transform:translateY(-90px);opacity:0}20%{opacity:.6}80%{opacity:.6}100%{transform:translateY(110px);opacity:0}}
-.doom-ty{font:900 clamp(38px,7.8vw,122px)/1.02 Unbounded,sans-serif;letter-spacing:-.03em;perspective:900px;margin-top:.5vh}
-.doom-ty .w{display:inline-block;white-space:nowrap}
-.doom-ty .ch{display:inline-block;background:linear-gradient(180deg,#ffffff 15%,#a9b8c4 55%,#4f606c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(0,255,136,.45));opacity:0;transform:translateY(75px) rotateX(90deg) scale(.4)}
-.doom-ty .em .ch{background:linear-gradient(180deg,#d4ffea 10%,#00ff88 55%,#008f4c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px rgba(0,255,136,.9))}
-.on .doom-ty .ch{animation:chin 1s cubic-bezier(.2,.8,.2,1) forwards,wv 3s ease-in-out infinite;animation-delay:calc(.3s + var(--d)*.07s),calc(1.8s + var(--d)*.11s)}
-@keyframes chin{to{opacity:1;transform:none}}
-@keyframes wv{50%{transform:translateY(-11px)}}
-.doom-quote{color:#9ff5cb;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.82em;margin-top:1.4vh;text-shadow:0 0 16px rgba(0,255,136,.55)}
-.doom-chips .chip{border-color:rgba(0,255,136,.4);background:linear-gradient(150deg,rgba(0,255,136,.16),rgba(0,30,18,.5));color:#e6fff2;box-shadow:0 0 18px rgba(0,255,136,.18)}
+/* Final Slide (Clean 3D Metallic Silhouette & Emerald Energy) */
+.finale{align-items:center;text-align:center}
+.f-aura{position:absolute;left:50%;top:43%;width:58vmin;height:58vmin;margin:-29vmin;border-radius:50%;background:radial-gradient(circle,rgba(0,255,136,.26),rgba(6,45,28,.12) 52%,transparent 72%);filter:blur(22px);animation:fPulse 3.5s ease-in-out infinite;z-index:-2}
+@keyframes fPulse{0%,100%{transform:scale(.95);opacity:.75}50%{transform:scale(1.16);opacity:1}}
+.f-ring{position:absolute;left:50%;top:43%;width:50vmin;height:50vmin;margin:-25vmin;border-radius:50%;border:1.5px dashed rgba(0,255,136,.38);animation:spin 24s linear infinite;z-index:-1;pointer-events:none}
+.f-ring.r2{width:64vmin;height:64vmin;margin:-32vmin;border:1px solid rgba(200,214,220,.2);animation:spin 36s linear infinite reverse}
+.mask-wrap{position:relative;width:min(30vh,240px);height:min(32vh,260px);margin:0 auto 1.4vh;transform-style:preserve-3d;animation:mFloat 4.2s ease-in-out infinite;filter:drop-shadow(0 0 32px rgba(0,255,136,.42))}
+@keyframes mFloat{0%,100%{transform:translateY(0) rotateY(-6deg) rotateX(3deg)}50%{transform:translateY(-12px) rotateY(6deg) rotateX(-3deg)}}
+.m-eye{fill:#c4ffe2;filter:drop-shadow(0 0 10px #00ff88) drop-shadow(0 0 20px #00ff88);animation:eGlow 2s ease-in-out infinite alternate}
+@keyframes eGlow{from{opacity:.75}to{opacity:1}}
+.ty{font:900 clamp(38px,7.5vw,116px)/1.02 Unbounded,sans-serif;letter-spacing:-.03em}
+.ty span{background:linear-gradient(180deg,#ffffff 15%,#b6c6ce 55%,#4c5d66 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ty b{background:linear-gradient(180deg,#d8ffec 10%,#00ff88 55%,#008a49 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(0,255,136,.65))}
 
-/* HUD & Presenter */
-.hud{position:fixed;bottom:2.8vh;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:0 4vw;pointer-events:none}
-.hud button{pointer-events:auto;cursor:none;background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid var(--ln);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:18px;backdrop-filter:blur(10px);transition:.25s}
-.hud button:hover{background:var(--ac);color:#000;transform:scale(1.15)}
-.dots{display:flex;gap:8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--ln);transition:.35s;pointer-events:auto;cursor:none}
-.dots i.a{width:30px;border-radius:8px;background:var(--ac);box-shadow:0 0 14px var(--ac)}
-#pres{position:fixed;left:2vw;top:2vh;z-index:70;width:min(380px,90vw);padding:1em 1.2em;border-radius:16px;background:rgba(4,10,8,.94);border:1px solid var(--ac);backdrop-filter:blur(14px);display:none;font-size:.85em}
-#pres.on{display:block}#pres b{color:var(--am)}#pres .t{font:900 1.8em Unbounded;color:var(--ac)}
+/* Minimal Bottom Controls */
+.hud{position:fixed;bottom:2.6vh;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:0 4vw;pointer-events:none}
+.hud-right{display:flex;gap:10px;align-items:center}
+.hud button{pointer-events:auto;background:rgba(12,20,17,.7);border:1px solid var(--ln);color:var(--ink);width:42px;height:42px;border-radius:50%;font-size:16px;backdrop-filter:blur(10px);transition:.25s}
+.hud button:hover{border-color:var(--ac);color:var(--ac);transform:scale(1.1)}
+.dots{display:flex;gap:7px}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2);transition:.35s;pointer-events:auto}
+.dots i.a{width:26px;border-radius:8px;background:var(--ac);box-shadow:0 0 12px var(--ac)}
 
-/* Heavy 3D Marvel Transitions per Slide */
-.slide[data-t="0"]:not(.on){transform:translateZ(-1000px) scale(.65)}
-.slide[data-t="1"]:not(.on){transform:rotateX(-85deg)}
-.slide[data-t="2"]:not(.on){transform:rotateY(-95deg)}
-.slide[data-t="3"]:not(.on){transform:scale(.18) rotate(180deg)} /* Dr Strange Portal Spin */
-.slide[data-t="4"]:not(.on){transform:rotateY(90deg)}
-.slide[data-t="5"]:not(.on){transform:scale(1.6) rotateZ(-8deg)} /* Thor Strike */
-.slide[data-t="6"]:not(.on){transform:translateY(-70vh) rotateX(45deg)}
-.slide[data-t="7"]:not(.on){transform:rotate(-18deg) scale(.45) translate(-25vw,12vh)}
-.slide[data-t="8"]:not(.on){transform:translateY(70vh) rotateX(-45deg)}
-.slide[data-t="9"]:not(.on){transform:translateX(-55vw) rotateY(55deg) scale(.7)}
-.slide[data-t="10"]:not(.on){transform:scale(1.85)}
-.slide[data-t="11"]:not(.on){transform:rotateX(90deg)}
-.slide[data-t="12"]:not(.on){transform:translateX(40vw) rotate(14deg) scale(.75)}
-.slide[data-t="13"]:not(.on){transform:rotateY(-180deg) scale(.75)}
-.slide[data-t="14"]:not(.on){transform:translateZ(-1600px) scale(.2)}
+#pres{position:fixed;left:2vw;top:2vh;z-index:70;width:min(360px,90vw);padding:1em 1.2em;border-radius:16px;background:rgba(3,8,6,.94);border:1px solid rgba(0,255,136,.5);backdrop-filter:blur(14px);display:none;font-size:.85em}
+#pres.on{display:block}#pres b{color:var(--am)}#pres .t{font:900 1.6em Unbounded;color:var(--ac)}
 
-@media(max-width:750px){.cover{grid-template-columns:1fr}.orbit{max-width:220px}.slide{padding:5vh 6vw 12vh;overflow-y:auto}html,body{cursor:auto}}
+/* Diverse Cinematic 3D Transitions */
+.slide[data-t="0"]:not(.on){transform:translateZ(-900px) scale(.72)}
+.slide[data-t="1"]:not(.on){transform:scale(.22) rotate(12deg)}
+.slide[data-t="2"]:not(.on){transform:translateX(45vw) rotateY(-45deg) scale(.8)}
+.slide[data-t="3"]:not(.on){transform:rotateX(-80deg) scale(.85)}
+.slide[data-t="4"]:not(.on){transform:skewX(18deg) translateX(-35vw) scale(.85)}
+.slide[data-t="5"]:not(.on){transform:scale(1.55) translateZ(200px)}
+.slide[data-t="6"]:not(.on){transform:rotateY(85deg) scale(.8)}
+.slide[data-t="7"]:not(.on){transform:translateY(-60vh) rotateX(35deg)}
+.slide[data-t="8"]:not(.on){transform:rotate(-14deg) scale(.55)}
+.slide[data-t="9"]:not(.on){transform:translateY(60vh) rotateX(-35deg)}
+.slide[data-t="10"]:not(.on){transform:translateX(-45vw) rotateY(45deg) scale(.8)}
+.slide[data-t="11"]:not(.on){transform:scale(1.65) rotateZ(4deg)}
+.slide[data-t="12"]:not(.on){transform:skewY(-12deg) scale(.75)}
+.slide[data-t="13"]:not(.on){transform:rotateY(-160deg) scale(.75)}
+.slide[data-t="14"]:not(.on){transform:translateZ(-1400px) scale(.3)}
+
+@media(max-width:750px){.cover{grid-template-columns:1fr}.orbit{max-width:210px}.slide{padding:5vh 5.5vw 12vh;overflow-y:auto}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
 <body>
-<div class="aur" id="aur"></div>
+<div class="smoke"></div>
 <canvas id="bg"></canvas>
 <div id="glow"></div>
 <div id="bar"></div>
-<div id="mvBadge">DOOM // LATVERIA</div>
 
 <main class="stage" id="stage">
 
   <!-- SLIDE 1: COVER -->
-  <section class="slide on" data-mv="doom" data-lbl="DR. DOOM // SOVEREIGN" data-ac="#00ff88">
+  <section class="slide on">
     <div class="cover">
       <div>
         <p class="tag r" style="--i:0">1st Year Electronics</p>
@@ -201,12 +190,11 @@ svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:60
     </div>
   </section>
 
-  <!-- SLIDE 2: WHAT IS A SENSOR -->
-  <section class="slide" data-mv="ironman" data-lbl="STARK HUD // DEFINITION" data-ac="#00e5ff">
-    <div class="hud-ring"></div>
+  <!-- SLIDE 2: DEFINITION -->
+  <section class="slide">
     <p class="tag r" style="--i:0">Definition</p>
     <h2 class="r" style="--i:1">What is a sensor?</h2>
-    <p class="sub r" style="--i:2;font-size:1.45em;margin:0 0 3.5vh;color:var(--ink)">A sensor measures a <b style="color:var(--ac)">physical quantity</b> and converts it into an electrical signal that a person or an instrument can read. Simple idea: it is the eyes, ears and skin of a circuit.</p>
+    <p class="sub r" style="--i:2;font-size:1.4em;margin:0 0 3.5vh;color:var(--ink)">A sensor measures a <b style="color:var(--ac)">physical quantity</b> and converts it into an electrical signal that a person or an instrument can read. Simple idea: it is the eyes, ears and skin of a circuit.</p>
     <div class="grid">
       <div class="card r" style="--i:3"><h3>Key function</h3>Bridge between the physical world and digital systems.</div>
       <div class="card hot r" style="--i:4"><h3>Output signals</h3>Voltage, current, charge or resistance, depending on the sensor.</div>
@@ -214,8 +202,8 @@ svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:60
     </div>
   </section>
 
-  <!-- SLIDE 3: SENSORS IN YOUR POCKET -->
-  <section class="slide" data-mv="spidey" data-lbl="SPIDER-SENSE // REAL LIFE" data-ac="#ff3d6b">
+  <!-- SLIDE 3: REAL LIFE -->
+  <section class="slide">
     <p class="tag r" style="--i:0">Real life</p>
     <h2 class="r" style="--i:1">Sensors in your pocket</h2>
     <p class="sub r" style="--i:2;margin:0 0 2.8vh;color:var(--ink)">A smartphone carries 10+ sensors. You use them every day without noticing.</p>
@@ -231,9 +219,8 @@ svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:60
     </div>
   </section>
 
-  <!-- SLIDE 4: SIGNAL PATH (DR. STRANGE PORTAL) -->
-  <section class="slide" data-mv="strange" data-lbl="DR. STRANGE // PORTAL PATH" data-ac="#ff9900">
-    <div class="portal-ring"></div>
+  <!-- SLIDE 4: BLOCK DIAGRAM -->
+  <section class="slide">
     <p class="tag r" style="--i:0">Block diagram</p>
     <h2 class="r" style="--i:1">Sensor signal path</h2>
     <div class="flow r" style="--i:2">
@@ -255,7 +242,7 @@ svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:60
   </section>
 
   <!-- SLIDE 5: CLASSIFICATION TREE -->
-  <section class="slide" data-mv="multiverse" data-lbl="MULTIVERSE // CLASSIFICATION" data-ac="#00ff88">
+  <section class="slide">
     <p class="tag r" style="--i:0">The big picture</p>
     <h2 class="r" style="--i:1">How sensors are classified</h2>
     <div class="r" style="--i:2">
@@ -288,8 +275,8 @@ svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:60
     <p class="sub r" style="--i:12;margin-top:1vh;font-size:.95em">One sensor can sit in several branches at once. A thermocouple is passive, analog and contact.</p>
   </section>
 
-  <!-- SLIDE 6: ACTIVE VS PASSIVE (THOR LIGHTNING) -->
-  <section class="slide" data-mv="thor" data-lbl="THOR // HIGH VOLTAGE" data-ac="#5ce1ff">
+  <!-- SLIDE 6: ACTIVE VS PASSIVE -->
+  <section class="slide">
     <p class="tag r" style="--i:0">Classification</p>
     <h2 class="r" style="--i:1">Active vs passive sensors</h2>
     <div class="grid" style="grid-template-columns:1fr 1fr">
@@ -306,14 +293,14 @@ svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:60
     </div>
   </section>
 
-  <!-- SLIDE 7: ANALOG VS DIGITAL (SCARLET WITCH CHAOS) -->
-  <section class="slide" data-mv="scarlet" data-lbl="SCARLET HEX // SIGNALS" data-ac="#ff3d6b">
+  <!-- SLIDE 7: ANALOG VS DIGITAL -->
+  <section class="slide">
     <p class="tag r" style="--i:0">Classification</p>
     <h2 class="r" style="--i:1">Analog vs digital sensors</h2>
     <div class="grid" style="grid-template-columns:1fr 1fr">
       <div class="card r" style="--i:2">
         <h3>Analog</h3>Continuous in magnitude and time, like a dimmer knob.
-        <svg class="wave" viewBox="0 0 300 90"><path stroke="#ff3d6b" d="M0 45 C25 -10 50 -10 75 45 S125 100 150 45 S200 -10 225 45 S275 100 300 45"/></svg>
+        <svg class="wave" viewBox="0 0 300 90"><path stroke="#00ff88" d="M0 45 C25 -10 50 -10 75 45 S125 100 150 45 S200 -10 225 45 S275 100 300 45"/></svg>
         <ul><li>Continuous, proportional output</li><li>Needs an ADC for digital processing</li><li>Temperature, displacement, light intensity</li></ul>
       </div>
       <div class="card hot r" style="--i:3">
@@ -325,7 +312,7 @@ svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:60
   </section>
 
   <!-- SLIDE 8: TEMPERATURE -->
-  <section class="slide" data-mv="torch" data-lbl="HUMAN TORCH // THERMAL" data-ac="#ff7b29">
+  <section class="slide">
     <p class="tag r" style="--i:0">Sensor type 1</p>
     <h2 class="r" style="--i:1">Temperature sensors</h2>
     <div class="grid">
@@ -343,8 +330,7 @@ svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:60
   </section>
 
   <!-- SLIDE 9: THERMOCOUPLE -->
-  <section class="slide" data-mv="ironman" data-lbl="ARC REACTOR // SEEBECK" data-ac="#00e5ff">
-    <div class="hud-ring"></div>
+  <section class="slide">
     <p class="tag r" style="--i:0">Inside a sensor</p>
     <h2 class="r" style="--i:1">How a thermocouple works</h2>
     <div class="grid" style="grid-template-columns:1.5fr 1fr;grid-auto-rows:min-content">
@@ -354,10 +340,10 @@ svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:60
           <circle cx="70" cy="105" r="22" fill="#e8c98a" filter="url(#gl)"><animate attributeName="r" values="18;28;18" dur="1.6s" repeatCount="indefinite"/></circle>
           <circle cx="70" cy="105" r="8" fill="#fff"/>
           <path d="M70 105L330 62" stroke="#e8c98a" stroke-width="3" fill="none"/>
-          <path d="M70 105L330 148" stroke="#8fd8ff" stroke-width="3" fill="none"/>
+          <path d="M70 105L330 148" stroke="#00ff88" stroke-width="3" fill="none"/>
           <path d="M330 62H390V77M330 148H390V133" stroke="#5d6f8f" stroke-width="2" fill="none"/>
           <circle cx="330" cy="62" r="5" fill="#0a0f1a" stroke="#e8c98a" stroke-width="2"/>
-          <circle cx="330" cy="148" r="5" fill="#0a0f1a" stroke="#8fd8ff" stroke-width="2"/>
+          <circle cx="330" cy="148" r="5" fill="#0a0f1a" stroke="#00ff88" stroke-width="2"/>
           <circle cx="390" cy="105" r="28" fill="rgba(255,255,255,.05)" stroke="#e9f1ff" stroke-width="1.5"/>
           <line x1="390" y1="115" x2="390" y2="88" stroke="#e8c98a" stroke-width="2.5" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="-20 390 115;25 390 115;-20 390 115" dur="3s" repeatCount="indefinite"/></line>
           <circle r="3.5" fill="#fff"><animateMotion dur="2.6s" repeatCount="indefinite" path="M70 105L330 62H390V77"/></circle>
@@ -368,7 +354,7 @@ svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:60
             <path d="M90 82q-6-8 0-16q6-8 0-16"><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="1.2s" repeatCount="indefinite"/></path>
           </g>
           <text x="70" y="148" text-anchor="middle">Hot junction</text><text x="70" y="161" text-anchor="middle" class="m">(touches the heat)</text>
-          <text x="175" y="74" fill="#e8c98a">Metal A</text><text x="175" y="140" fill="#8fd8ff">Metal B</text>
+          <text x="175" y="74" fill="#e8c98a">Metal A</text><text x="175" y="140" fill="#00ff88">Metal B</text>
           <text x="330" y="38" text-anchor="middle">Cold junction</text><text x="330" y="50" text-anchor="middle" class="m">(reference end)</text>
           <text x="390" y="126" text-anchor="middle" class="m">mV</text><text x="390" y="172" text-anchor="middle">Voltage ∝ T(hot) − T(cold)</text>
         </svg>
@@ -380,14 +366,14 @@ svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:60
   </section>
 
   <!-- SLIDE 10: PRESSURE & PROXIMITY -->
-  <section class="slide" data-mv="hulk" data-lbl="GAMMA FORCE // PRESSURE" data-ac="#3dff74">
+  <section class="slide">
     <p class="tag r" style="--i:0">Sensor types 2 &amp; 3</p>
     <h2 class="r" style="--i:1">Pressure &amp; proximity</h2>
     <div class="grid" style="grid-template-columns:1fr 1fr">
       <div class="card r" style="--i:2">
         <svg class="dg" viewBox="0 0 260 112">
           <path d="M40 28V86M200 28V86" stroke="#5d6f8f" stroke-width="2"/>
-          <path d="M40 56Q120 56 200 56" fill="none" stroke="#3dff74" stroke-width="3"><animate attributeName="d" dur="2.4s" repeatCount="indefinite" values="M40 56Q120 56 200 56;M40 56Q120 40 200 56;M40 56Q120 56 200 56"/></path>
+          <path d="M40 56Q120 56 200 56" fill="none" stroke="#00ff88" stroke-width="3"><animate attributeName="d" dur="2.4s" repeatCount="indefinite" values="M40 56Q120 56 200 56;M40 56Q120 40 200 56;M40 56Q120 56 200 56"/></path>
           <g stroke="#e8c98a" stroke-width="1.8" fill="none"><path d="M88 46l6-5 6 10 6-10 6 10 6-10 6 5H236"/><animateTransform attributeName="transform" type="translate" dur="2.4s" repeatCount="indefinite" values="0 0;0 -8;0 0"/></g>
           <g stroke="#e8c98a" stroke-width="2" fill="none"><path d="M90 100V70M120 100V70M150 100V70M85 76l5-6 5 6M115 76l5-6 5 6M145 76l5-6 5 6"/><animate attributeName="opacity" values=".3;1;.3" dur="2.4s" repeatCount="indefinite"/></g>
           <text x="88" y="30">Strain gauge</text><text x="206" y="68">Diaphragm</text><text x="238" y="42">Vout</text><text x="120" y="110" text-anchor="middle">Pressure (P)</text>
@@ -406,7 +392,7 @@ svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:60
   </section>
 
   <!-- SLIDE 11: LIGHT & MOTION -->
-  <section class="slide" data-mv="photon" data-lbl="PHOTON // LIGHT & MOTION" data-ac="#ffd04c">
+  <section class="slide">
     <p class="tag r" style="--i:0">Sensor types 4 &amp; 5</p>
     <h2 class="r" style="--i:1">Light &amp; motion</h2>
     <div class="grid" style="grid-template-columns:1fr 1fr">
@@ -426,7 +412,7 @@ svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:60
   </section>
 
   <!-- SLIDE 12: HUMIDITY & GAS -->
-  <section class="slide" data-mv="mysterio" data-lbl="MYSTERIO // GAS & MIST" data-ac="#00ffb3">
+  <section class="slide">
     <p class="tag r" style="--i:0">Sensor types 6 &amp; 7</p>
     <h2 class="r" style="--i:1">Humidity &amp; gas sensors</h2>
     <div class="grid" style="grid-template-columns:1fr 1fr">
@@ -448,7 +434,7 @@ svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:60
   </section>
 
   <!-- SLIDE 13: QUIZ -->
-  <section class="slide" data-mv="loki" data-lbl="LOKI // VARIANT QUIZ" data-ac="#00ff88">
+  <section class="slide">
     <p class="tag r" style="--i:0">Quiz time</p>
     <h2 class="r" style="--i:1">Test yourself</h2>
     <div class="grid">
@@ -459,7 +445,7 @@ svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:60
   </section>
 
   <!-- SLIDE 14: CONCLUSION -->
-  <section class="slide" data-mv="wakanda" data-lbl="WAKANDA // FUTURE TECH" data-ac="#c9a7ff">
+  <section class="slide">
     <p class="tag r" style="--i:0">Conclusion</p>
     <h2 class="r" style="--i:1">Selection &amp; future trends</h2>
     <div class="grid" style="grid-template-columns:1fr 1fr">
@@ -484,41 +470,30 @@ svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:60
     </div>
   </section>
 
-  <!-- SLIDE 15: DR. DOOM 3D FINALE -->
-  <section class="slide doom-slide" data-mv="doomfinal" data-lbl="ALL HAIL DOOM // FINALE" data-ac="#00ff88">
-    <div class="doom-aura"></div>
-    <div class="doom-ring"></div>
-    <div class="doom-ring r2"></div>
-    <div class="doom-ring r3"></div>
-
-    <div class="doom-wrap r" style="--i:0">
-      <svg class="doom-svg" viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+  <!-- SLIDE 15: THANK YOU FINALE -->
+  <section class="slide finale">
+    <div class="f-aura"></div>
+    <div class="f-ring"></div>
+    <div class="f-ring r2"></div>
+    <div class="mask-wrap r" style="--i:0">
+      <svg viewBox="0 0 260 280" width="100%" height="100%">
         <defs>
-          <linearGradient id="hoodG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#196b42"/><stop offset="50%" stop-color="#0b3b24"/><stop offset="100%" stop-color="#04190f"/></linearGradient>
-          <linearGradient id="metalG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eef5f8"/><stop offset="35%" stop-color="#9aa8b4"/><stop offset="70%" stop-color="#53616c"/><stop offset="100%" stop-color="#2a333b"/></linearGradient>
-          <linearGradient id="metalDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6b7a86"/><stop offset="100%" stop-color="#1e252b"/></linearGradient>
-          <linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(0,255,136,0)"/><stop offset="50%" stop-color="rgba(0,255,136,.8)"/><stop offset="100%" stop-color="rgba(0,255,136,0)"/></linearGradient>
-          <clipPath id="maskClip"><path d="M68 92 Q130 56 192 92 L188 188 L158 232 L130 242 L102 232 L72 188 Z"/></clipPath>
+          <linearGradient id="hG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#196b42"/><stop offset="55%" stop-color="#0a3621"/><stop offset="100%" stop-color="#03120b"/></linearGradient>
+          <linearGradient id="mG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eef5f8"/><stop offset="40%" stop-color="#9aa8b4"/><stop offset="75%" stop-color="#4e5c66"/><stop offset="100%" stop-color="#232b31"/></linearGradient>
         </defs>
-        <path d="M130 10 C58 12 20 80 18 185 L44 265 L86 248 L130 260 L174 248 L216 265 L242 185 C240 80 202 12 130 10 Z" fill="url(#hoodG)" stroke="#00ff88" stroke-width="1.6" stroke-opacity=".6"/>
-        <path d="M130 34 C74 36 48 92 48 182 L76 238 L130 250 L184 238 L212 182 C212 92 186 36 130 34 Z" fill="#030a07"/>
-        <path d="M68 92 Q130 56 192 92 L188 188 L158 232 L130 242 L102 232 L72 188 Z" fill="url(#metalG)" stroke="#d7e4ec" stroke-width="1.5"/>
-        <path d="M130 68 L130 238" stroke="#222b32" stroke-width="2.2" opacity=".65"/>
-        <path d="M72 108 L118 122 L130 112 L142 122 L188 108 L184 134 L130 144 L76 134 Z" fill="url(#metalDark)" opacity=".72"/>
-        <polygon points="82,126 120,136 116,149 85,143" fill="#040807"/><polygon points="178,126 140,136 144,149 175,143" fill="#040807"/>
-        <polygon class="doom-eye" points="88,131 116,138 113,145 90,141"/><polygon class="doom-eye" points="172,131 144,138 147,145 170,141"/>
-        <path d="M96 182 L164 182 L156 222 L130 230 L104 222 Z" fill="#1b2329" stroke="#9ab0bd" stroke-width="1.4"/>
+        <path d="M130 10 C58 12 20 80 18 185 L44 265 L86 248 L130 260 L174 248 L216 265 L242 185 C240 80 202 12 130 10 Z" fill="url(#hG)" stroke="#00ff88" stroke-width="1.4" stroke-opacity=".5"/>
+        <path d="M130 34 C74 36 48 92 48 182 L76 238 L130 250 L184 238 L212 182 C212 92 186 36 130 34 Z" fill="#030907"/>
+        <path d="M68 92 Q130 56 192 92 L188 188 L158 232 L130 242 L102 232 L72 188 Z" fill="url(#mG)" stroke="#d7e4ec" stroke-width="1.4"/>
+        <path d="M130 68 L130 238" stroke="#1e272e" stroke-width="2" opacity=".6"/>
+        <polygon points="82,126 120,136 116,149 85,143" fill="#030706"/><polygon points="178,126 140,136 144,149 175,143" fill="#030706"/>
+        <polygon class="m-eye" points="88,131 116,138 113,145 90,141"/><polygon class="m-eye" points="172,131 144,138 147,145 170,141"/>
+        <path d="M96 182 L164 182 L156 222 L130 230 L104 222 Z" fill="#182026" stroke="#9ab0bd" stroke-width="1.2"/>
         <g stroke="#00ff88" stroke-width="2" stroke-linecap="round"><line x1="108" y1="190" x2="108" y2="215"/><line x1="119" y1="189" x2="119" y2="218"/><line x1="130" y1="188" x2="130" y2="221"/><line x1="141" y1="189" x2="141" y2="218"/><line x1="152" y1="190" x2="152" y2="215"/></g>
-        <g clip-path="url(#maskClip)"><rect class="doom-scan" x="60" y="130" width="140" height="22" fill="url(#scanG)"/></g>
       </svg>
     </div>
-
-    <div class="doom-ty" aria-label="Thank You">
-      <span class="w"><span class="ch" style="--d:0">T</span><span class="ch" style="--d:1">H</span><span class="ch" style="--d:2">A</span><span class="ch" style="--d:3">N</span><span class="ch" style="--d:4">K</span></span>
-      <span class="w em"><span class="ch" style="--d:5">Y</span><span class="ch" style="--d:6">O</span><span class="ch" style="--d:7">U</span></span>
-    </div>
-    <p class="doom-quote r" style="--i:5">“DOOM COMMANDS PRECISION — ANY QUESTIONS?”</p>
-    <div class="doom-chips r" style="--i:7;margin-top:2.2vh">
+    <div class="ty r" style="--i:1"><span>THANK </span><b>YOU</b></div>
+    <p class="sub r" style="--i:2;margin:2vh auto 0">Any questions? Ask away.</p>
+    <div class="r" style="--i:3;margin-top:2.5vh">
       <span class="chip">Saurabh</span><span class="chip">Samar</span><span class="chip">Parth</span><span class="chip">Sairaj</span><span class="chip">Rupesh</span>
     </div>
   </section>
@@ -528,13 +503,16 @@ svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:60
 <div class="hud">
   <button id="pv" aria-label="Previous">←</button>
   <div class="dots" id="dots"></div>
-  <button id="nx" aria-label="Next">→</button>
+  <div class="hud-right">
+    <button id="snd" aria-label="Toggle Sound" title="Ambient Audio">🔇</button>
+    <button id="nx" aria-label="Next">→</button>
+  </div>
 </div>
 <div id="pres"></div>
 <canvas id="fx"></canvas>
 
 <script>
-const S=[...document.querySelectorAll('.slide')],N=S.length,dots=document.getElementById('dots'),bar=document.getElementById('bar'),badge=document.getElementById('mvBadge'),aur=document.getElementById('aur');
+const S=[...document.querySelectorAll('.slide')],N=S.length,dots=document.getElementById('dots'),bar=document.getElementById('bar');
 let cur=0,lock=false;
 S.forEach((s,i)=>{s.dataset.t=i;const d=document.createElement('i');d.onclick=()=>go(i);dots.appendChild(d)});
 
@@ -553,32 +531,53 @@ const NOTES=[
   ['Rupesh','Humidity 0-100% RH, gas sensors CO2/CO/NOx/O3.'],
   ['All','Quiz: let the audience click an option.'],
   ['Rupesh','Selection criteria and future trends.'],
-  ['All','Dr. Doom Thank You finale + Q&A.']
+  ['All','Thank you + Q&A.']
 ];
 
-function applyTheme(s){
-  const ac=s.dataset.ac||'#00ff88',lbl=s.dataset.lbl||'DR. DOOM';
-  document.documentElement.style.setProperty('--ac',ac);
-  badge.textContent=lbl;badge.style.borderColor=ac;badge.style.color=ac;
-  aur.style.background=`radial-gradient(42% 42% at 20% 28%,${ac}2c,transparent),radial-gradient(38% 38% at 80% 72%,rgba(232,201,138,.12),transparent)`;
+/* Subtle Cinematic Web Audio (Muted by default) */
+let actx=null,droneGain=null,muted=true;
+function toggleAudio(){
+  if(!actx){
+    actx=new (window.AudioContext||window.webkitAudioContext)();
+    const osc=actx.createOscillator(),filt=actx.createBiquadFilter();
+    droneGain=actx.createGain();
+    osc.type='sawtooth';osc.frequency.value=52;
+    filt.type='lowpass';filt.frequency.value=140;
+    droneGain.gain.value=0;
+    osc.connect(filt);filt.connect(droneGain);droneGain.connect(actx.destination);
+    osc.start();
+  }
+  muted=!muted;
+  if(actx.state==='suspended')actx.resume();
+  droneGain.gain.setTargetAtTime(muted?0:0.05,actx.currentTime,0.3);
+  document.getElementById('snd').textContent=muted?'🔇':'🔊';
 }
+function playWhoosh(){
+  if(muted||!actx)return;
+  const o=actx.createOscillator(),g=actx.createGain();
+  o.type='sine';o.frequency.setValueAtTime(160,actx.currentTime);
+  o.frequency.exponentialRampToValueAtTime(42,actx.currentTime+0.35);
+  g.gain.setValueAtTime(0.08,actx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+0.35);
+  o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+0.36);
+}
+document.getElementById('snd').onclick=toggleAudio;
 
 function ui(){
   pn();
   [...dots.children].forEach((d,i)=>d.classList.toggle('a',i===cur));
   bar.style.width=((cur+1)/N*100)+'%';
-  applyTheme(S[cur]);
 }
 
-let rings=[];
+let waves=[];
 function go(n){
   if(lock||n<0||n>=N||n===cur)return;
   lock=true;S[cur].classList.remove('on');cur=n;ui();
-  const ac=S[n].dataset.ac||'#00ff88';
-  rings.push({x:W/2,y:H/2,r:10,a:1,c:ac});
-  burst(W/2,H/2,ac,90);
-  setTimeout(()=>S[n].classList.add('on'),210);
-  setTimeout(()=>lock=false,950);
+  playWhoosh();
+  waves.push({x:W/2,y:H/2,r:10,a:.9});
+  burst(W/2,H/2,'#00ff88',55);
+  setTimeout(()=>S[n].classList.add('on'),200);
+  setTimeout(()=>lock=false,900);
 }
 const nx=()=>go(cur+1),pv=()=>go(cur-1);
 document.getElementById('nx').onclick=nx;document.getElementById('pv').onclick=pv;
@@ -607,113 +606,171 @@ addEventListener('keydown',e=>{
   }
 });
 
-/* Quiz Sparks */
+/* Quiz Interaction */
 document.querySelectorAll('.q button').forEach(b=>b.onclick=()=>{
-  if(b.dataset.c){b.classList.add('ok');const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,'#00ff88',45)}
+  if(b.dataset.c){b.classList.add('ok');const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,'#00ff88',40)}
   else b.classList.add('no');
 });
 
-/* 3D Card Tilt & Shine */
+/* Canvas Engines: Per-Slide Unique Falling Effects + Custom Doom HUD Cursor */
+const bg=document.getElementById('bg'),b=bg.getContext('2d'),fx=document.getElementById('fx'),f=fx.getContext('2d');
+let W,H,P=[],sparks=[],trails=[],pulses=[],M={x:innerWidth/2,y:innerHeight/2,on:false,hov:false};
+const isFine=matchMedia('(pointer:fine)').matches;
+
+function rs(){
+  W=bg.width=fx.width=innerWidth;H=bg.height=fx.height=innerHeight;
+  P=Array.from({length:Math.min(95,W/16|0)},()=>({
+    x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.4,
+    v:.35+Math.random()*1.1,o:.15+Math.random()*.55,
+    ph:Math.random()*6.28,ch:String.fromCharCode(48+Math.random()*42|0)
+  }));
+}
+rs();addEventListener('resize',rs);
+
 addEventListener('mousemove',e=>{
   M.x=e.clientX;M.y=e.clientY;M.on=true;
+  M.hov=!!(e.target.closest&&e.target.closest('button,.card,.dots i'));
+  if(isFine)trails.push({x:M.x,y:M.y,a:.65,r:3});
   document.querySelectorAll('.card').forEach(c=>{
     const r=c.getBoundingClientRect();
     if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){
       const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
       c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px');
-      c.style.transform=`perspective(900px) rotateX(${y*-10}deg) rotateY(${x*10}deg) translateY(-6px)`;
+      c.style.transform=`perspective(900px) rotateX(${y*-7}deg) rotateY(${x*7}deg) translateY(-4px)`;
     } else c.style.transform='';
   });
 });
+addEventListener('mousedown',e=>{
+  if(isFine)pulses.push({x:e.clientX,y:e.clientY,r:8,a:1});
+});
+document.documentElement.addEventListener('mouseleave',()=>M.on=false);
 
-/* Heavy Canvas VFX Engine */
-const bg=document.getElementById('bg'),b=bg.getContext('2d'),fx=document.getElementById('fx'),f=fx.getContext('2d');
-let W,H,P=[],sparks=[],M={x:innerWidth/2,y:innerHeight/2,on:false};
-function rs(){
-  W=bg.width=fx.width=innerWidth;H=bg.height=fx.height=innerHeight;
-  P=Array.from({length:Math.min(115,W/15|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.2,v:.3+Math.random()*.8,o:.15+Math.random()*.45}));
-}
-rs();addEventListener('resize',rs);
-
-function burst(x,y,col,cnt=60){
+function burst(x,y,col,cnt=50){
   for(let i=0;i<cnt;i++){
-    const a=Math.random()*6.28,s=Math.random()*8+2;
-    sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:i%3?col:'#ffffff',sz:2.4});
+    const a=Math.random()*6.28,s=Math.random()*7+1.5;
+    sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:i%3?col:'#c8d6dc',sz:2.2});
   }
 }
 
-function lightning(col){
-  if(Math.random()>.08)return;
+function drawLightning(){
+  if(Math.random()>.055)return;
   let x=Math.random()*W,y=0;
-  f.save();f.strokeStyle=col;f.shadowColor=col;f.shadowBlur=18;f.lineWidth=2;f.beginPath();f.moveTo(x,y);
-  for(let i=0;i<9;i++){x+=(Math.random()-.5)*90;y+=H/9;f.lineTo(x,y)}
+  f.save();f.strokeStyle='#00ff88';f.shadowColor='#00ff88';f.shadowBlur=18;f.lineWidth=1.8;f.beginPath();f.moveTo(x,y);
+  for(let i=0;i<8;i++){x+=(Math.random()-.5)*85;y+=H/8;f.lineTo(x,y)}
   f.stroke();f.restore();
 }
 
-const bug={x:innerWidth/2,y:innerHeight/2,h:-1.2,p:0};
-const ad=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const hud={x:innerWidth/2,y:innerHeight/2,rad:18,ang:0};
+const pl={x:0,y:0};
 
 function loop(){
-  const ac=S[cur].dataset.ac||'#00ff88',mv=S[cur].dataset.mv;
-  b.clearRect(0,0,W,H);b.fillStyle=ac;
+  const t=performance.now()/1000;
+  b.clearRect(0,0,W,H);
+
+  // Per-Slide Unique Falling & Atmospheric Particle Behavior
   for(const p of P){
-    p.y+=p.v;if(p.y>H){p.y=-5;p.x=Math.random()*W}
-    b.globalAlpha=p.o;b.beginPath();b.arc(p.x,p.y,p.r,0,6.28);b.fill();
+    p.ph+=.02;
+    if(cur===0){ // Emerald dust falling slowly
+      p.y+=p.v*.6;p.x+=Math.sin(p.ph)*.3;
+      b.fillStyle='#00ff88';b.globalAlpha=p.o;b.beginPath();b.arc(p.x,p.y,p.r,0,6.28);b.fill();
+    } else if(cur===1){ // Mystical floating hexes reacting to mouse
+      p.y+=p.v*.45;p.x+=Math.cos(p.ph)*.5+(M.x/W-.5)*.8;
+      b.strokeStyle='#00ff88';b.globalAlpha=p.o*.7;b.lineWidth=1;b.strokeRect(p.x,p.y,p.r*3,p.r*3);
+    } else if(cur===2){ // Holographic fragments
+      p.y+=p.v*.5;p.x+=Math.sin(p.ph*1.5)*.6;
+      b.fillStyle='#9be8ff';b.globalAlpha=p.o*.65;b.fillRect(p.x,p.y,p.r*4,1.5);
+    } else if(cur===3){ // Falling metallic silver sparks
+      p.y+=p.v*1.8;p.x+=.6;
+      b.strokeStyle='#c8d6dc';b.globalAlpha=p.o;b.lineWidth=1.4;b.beginPath();b.moveTo(p.x,p.y);b.lineTo(p.x-3,p.y-8);b.stroke();
+    } else if(cur===4){ // Falling green digital data code
+      p.y+=p.v*1.4;
+      b.fillStyle='#00ff88';b.globalAlpha=p.o*.8;b.font='600 11px monospace';b.fillText(p.ch,p.x,p.y);
+    } else if(cur===5){ // High-voltage sparks
+      p.y+=p.v*1.5;p.x+=Math.sin(p.ph*4)*1.2;
+      b.fillStyle=p.r>2?'#ffffff':'#00ff88';b.globalAlpha=p.o;b.beginPath();b.arc(p.x,p.y,p.r*.9,0,6.28);b.fill();
+    } else if(cur===6){ // Geometric space-time shards
+      p.y+=p.v*.7;p.x+=Math.sin(p.ph)*.7;
+      b.strokeStyle='#00ff88';b.globalAlpha=p.o*.7;b.beginPath();b.moveTo(p.x,p.y);b.lineTo(p.x+6,p.y+4);b.lineTo(p.x+2,p.y+9);b.closePath();b.stroke();
+    } else if(cur===7||cur===8){ // Rising thermal embers
+      p.y-=p.v*.9;p.x+=Math.sin(p.ph)*.5;
+      b.fillStyle=p.r>2?'#e8c98a':'#00ff88';b.globalAlpha=p.o;b.beginPath();b.arc(p.x,p.y,p.r,0,6.28);b.fill();
+    } else if(cur===9||cur===10){ // Volumetric light motes
+      p.y+=p.v*.4;p.x+=Math.cos(p.ph)*.4;
+      b.fillStyle='#c8d6dc';b.globalAlpha=p.o*.6;b.beginPath();b.arc(p.x,p.y,p.r*1.2,0,6.28);b.fill();
+    } else if(cur===11){ // Rising mist bubbles
+      p.y-=p.v*.7;p.x+=Math.sin(p.ph)*.4;
+      b.strokeStyle='#00ff88';b.globalAlpha=p.o*.65;b.beginPath();b.arc(p.x,p.y,p.r*1.8,0,6.28);b.stroke();
+    } else if(cur===13){ // Deep space cosmic stars
+      p.y+=p.v*.25;
+      b.fillStyle='#ffffff';b.globalAlpha=p.o*.85;b.beginPath();b.arc(p.x,p.y,p.r*.8,0,6.28);b.fill();
+    } else { // Falling ash particles (Slides 12 & 14)
+      p.y+=p.v*.75;p.x+=Math.sin(p.ph)*1.1;
+      b.fillStyle=p.r>2?'#00ff88':'#8fa89d';b.globalAlpha=p.o*.75;b.fillRect(p.x,p.y,p.r*1.8,p.r);
+    }
+    if(p.y>H+12){p.y=-12;p.x=Math.random()*W}
+    if(p.y<-12){p.y=H+12;p.x=Math.random()*W}
+    if(p.x>W+12)p.x=-12;if(p.x<-12)p.x=W+12;
   }
   b.globalAlpha=1;
 
+  // Parallax Camera Movement
+  pl.x+=((M.x/W-.5)-pl.x)*.04;pl.y+=((M.y/H-.5)-pl.y)*.04;
+  S[cur].style.translate=`${pl.x*-18}px ${pl.y*-12}px`;
+
   f.clearRect(0,0,W,H);
 
-  // Expanding Shockwave Rings on Slide Transition
-  rings=rings.filter(r=>r.a>0.02);
-  for(const r of rings){
-    r.r+=28;r.a*=.91;
-    f.save();f.strokeStyle=r.c;f.globalAlpha=r.a;f.lineWidth=4;f.shadowColor=r.c;f.shadowBlur=22;
-    f.beginPath();f.arc(r.x,r.y,r.r,0,6.28);f.stroke();f.restore();
+  // Slide-specific Lightning (Slides 6 & 15)
+  if(cur===5||cur===14)drawLightning();
+
+  // Transition Energy Waves
+  waves=waves.filter(w=>w.a>.02);
+  for(const w of waves){
+    w.r+=26;w.a*=.9;
+    f.save();f.strokeStyle='#00ff88';f.globalAlpha=w.a;f.lineWidth=3;f.shadowColor='#00ff88';f.shadowBlur=18;
+    f.beginPath();f.arc(w.x,w.y,w.r,0,6.28);f.stroke();f.restore();
   }
 
-  // Dr. Strange Portal Sparks (Slide 4)
-  if(mv==='strange'){
-    const t=performance.now()/1000,cx=W*.83,cy=H*.3,rad=Math.min(W,H)*.16;
-    f.save();f.strokeStyle='#ff9900';f.shadowColor='#ff6600';f.shadowBlur=18;f.lineWidth=2.2;
-    for(let i=0;i<22;i++){
-      const a=t*2.8+i*(6.28/22),x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad;
-      f.beginPath();f.moveTo(x,y);f.lineTo(x+Math.cos(a+1.3)*16,y+Math.sin(a+1.3)*16);f.stroke();
-    }
-    f.restore();
-  }
-
-  // Thor & Dr. Doom Lightning
-  if(mv==='thor')lightning('#5ce1ff');
-  if(mv==='doomfinal')lightning('#00ff88');
-
-  // Energy Oscilloscope Wave on Scarlet Witch & Dr. Doom Finale
-  if(mv==='scarlet'||mv==='doomfinal'){
-    const t=performance.now()/1000;
-    f.save();f.globalCompositeOperation='lighter';f.strokeStyle=ac;f.globalAlpha=.65;f.lineWidth=2.2;f.shadowColor=ac;f.shadowBlur=16;f.beginPath();
-    for(let x=0;x<=W;x+=6){
-      const e=Math.sin(x/W*Math.PI),y=H*.91+Math.sin(x*.014+t*2.8)*28*e+Math.sin(x*.04-t*3.5)*9*e;
-      x?f.lineTo(x,y):f.moveTo(x,y);
-    }
-    f.stroke();f.restore();
-  }
-
-  // Glowing Energy Cursor
-  if(M.on){
-    const dx=(M.x-bug.x)*.28,dy=(M.y-bug.y)*.28;bug.x+=dx;bug.y+=dy;
-    f.save();f.strokeStyle=ac;f.shadowColor=ac;f.shadowBlur=14;f.lineWidth=1.8;
-    f.beginPath();f.arc(bug.x,bug.y,11,0,6.28);f.stroke();
-    f.fillStyle='#fff';f.beginPath();f.arc(M.x,M.y,3,0,6.28);f.fill();f.restore();
+  // Click Energy Pulses
+  pulses=pulses.filter(p=>p.a>.02);
+  for(const p of pulses){
+    p.r+=4.5;p.a*=.88;
+    f.save();f.strokeStyle='#00ff88';f.globalAlpha=p.a;f.lineWidth=2;f.shadowColor='#00ff88';f.shadowBlur=12;
+    f.beginPath();f.arc(p.x,p.y,p.r,0,6.28);f.stroke();f.restore();
   }
 
   // Sparks
   f.globalCompositeOperation='lighter';
   sparks=sparks.filter(p=>p.l>0);
   for(const p of sparks){
-    p.x+=p.vx;p.y+=p.vy;p.vx*=.95;p.vy*=.95;p.l-=.02;
+    p.x+=p.vx;p.y+=p.vy;p.vx*=.95;p.vy*=.95;p.l-=.022;
     f.globalAlpha=Math.max(p.l,0);f.fillStyle=p.c;f.beginPath();f.arc(p.x,p.y,p.sz,0,6.28);f.fill();
   }
   f.globalAlpha=1;f.globalCompositeOperation='source-over';
+
+  // Custom Doctor Doom HUD Cursor (Desktop only)
+  if(isFine&&M.on){
+    trails=trails.filter(tr=>tr.a>.03);
+    for(const tr of trails){
+      tr.a*=.86;tr.r*=.96;
+      f.fillStyle='#00ff88';f.globalAlpha=tr.a*.45;f.beginPath();f.arc(tr.x,tr.y,tr.r,0,6.28);f.fill();
+    }
+    f.globalAlpha=1;
+    hud.x+=(M.x-hud.x)*.24;hud.y+=(M.y-hud.y)*.24;
+    hud.rad+=((M.hov?28:18)-hud.rad)*.18;hud.ang+=.035;
+
+    f.save();f.translate(hud.x,hud.y);
+    // Rotating futuristic targeting outer ring
+    f.rotate(hud.ang);f.strokeStyle='#00ff88';f.shadowColor='#00ff88';f.shadowBlur=14;f.lineWidth=1.5;
+    for(let i=0;i<3;i++){f.beginPath();f.arc(0,0,hud.rad,i*2.09,i*2.09+1.15);f.stroke()}
+    // Inner holographic ring
+    f.rotate(-hud.ang*2);f.strokeStyle='rgba(200,214,220,.7)';f.lineWidth=1;
+    f.beginPath();f.arc(0,0,hud.rad*.58,0,4.2);f.stroke();
+    f.restore();
+
+    // Metallic silver center core
+    f.save();f.fillStyle='#eef5f8';f.shadowColor='#00ff88';f.shadowBlur=10;
+    f.beginPath();f.arc(M.x,M.y,3.2,0,6.28);f.fill();f.restore();
+  }
 
   const glow=document.getElementById('glow');
   glow.style.left=M.x+'px';glow.style.top=M.y+'px';
