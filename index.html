@@ -3,131 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MARVEL'S DOCTOR DOOM — Complete Dossier</title>
+<title>Classification of Sensors — DOOM EDITION</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#040806;--ink:#eef5f2;--mut:#8fa89d;
-  --ac:#00ff88;--ac2:#e8c98a;--ac3:#c0d0d8;
+  --ac:#00ff88;--cy:#8fd8ff;--am:#e8c98a;--mg:#c9a7ff;
   --card:rgba(255,255,255,.045);--ln:rgba(255,255,255,.12);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 clamp(12.5px,1.2vw,17px)/1.48 Manrope,sans-serif}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 clamp(14px,1.4vw,19px)/1.52 Manrope,sans-serif;cursor:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #bg{z-index:0}#fx{z-index:50}
-#glow{position:fixed;width:380px;height:380px;margin:-190px 0 0 -190px;border-radius:50%;background:radial-gradient(circle,var(--ac),transparent 65%);opacity:.14;z-index:1;pointer-events:none;transition:background .6s}
-.aur{position:fixed;inset:-20%;z-index:0;opacity:.65;background:radial-gradient(42% 42% at 20% 28%,rgba(0,255,136,.16),transparent),radial-gradient(38% 38% at 82% 72%,rgba(192,208,216,.12),transparent);animation:aur 16s ease-in-out infinite alternate;transition:background 1s}
-@keyframes aur{to{transform:translate(4%,-3%) rotate(7deg) scale(1.08)}}
-body::after{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(125% 95% at 50% 45%,transparent 52%,rgba(0,0,0,.68))}
+#glow{position:fixed;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,var(--ac),transparent 65%);opacity:.16;z-index:1;pointer-events:none;transition:background .6s}
+.aur{position:fixed;inset:-20%;z-index:0;opacity:.75;background:radial-gradient(42% 42% at 20% 28%,rgba(0,255,136,.18),transparent),radial-gradient(38% 38% at 80% 72%,rgba(232,201,138,.12),transparent);animation:aur 14s ease-in-out infinite alternate;transition:background .8s}
+@keyframes aur{to{transform:translate(4%,-3%) rotate(8deg) scale(1.1)}}
+body::after{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(125% 95% at 50% 45%,transparent 50%,rgba(0,0,0,.72))}
 
-/* Top Progress & Marvel Theme Badge */
-#bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--ac),var(--ac2),#fff);z-index:40;width:0;transition:width .7s,background .7s;box-shadow:0 0 14px var(--ac)}
-#themeBadge{position:fixed;top:2.2vh;right:3vw;z-index:35;font:700 .72em Unbounded,sans-serif;letter-spacing:.1em;padding:.45em 1em;border-radius:99px;border:1px solid var(--ac);background:rgba(4,10,8,.78);color:var(--ac);backdrop-filter:blur(10px);text-transform:uppercase;box-shadow:0 0 18px rgba(0,255,136,.2);transition:all .5s}
+/* Top Bar & Marvel HUD Badge */
+#bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--ac),#fff,var(--am));z-index:40;width:0;transition:width .7s;box-shadow:0 0 18px var(--ac)}
+#mvBadge{position:fixed;top:2.2vh;right:3vw;z-index:35;font:700 .68em Unbounded,sans-serif;letter-spacing:.12em;padding:.45em 1.1em;border-radius:99px;border:1px solid var(--ac);background:rgba(4,10,8,.82);color:var(--ac);backdrop-filter:blur(10px);text-transform:uppercase;box-shadow:0 0 22px rgba(0,255,136,.25);transition:all .5s}
 
-/* Stage & Slides */
+/* Cinematic Stage & Heavy 3D Transitions */
 .stage{position:fixed;inset:0;z-index:2;perspective:1600px}
-.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:5vh 6.5vw 8vh;opacity:0;visibility:hidden;filter:blur(14px);transition:transform 1s cubic-bezier(.16,.84,.24,1),opacity .6s ease,filter .75s ease,visibility 0s linear 1s;backface-visibility:visible}
-.slide.on{opacity:1;visibility:visible;transform:none!important;filter:none!important;transition:transform 1s cubic-bezier(.16,.84,.24,1),opacity .6s ease .05s,filter .75s ease,visibility 0s;z-index:2}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:5.5vh 7.5vw;opacity:0;visibility:hidden;filter:blur(16px);transition:transform 1.05s cubic-bezier(.16,.84,.24,1),opacity .6s ease,filter .75s ease,visibility 0s linear 1.05s;backface-visibility:visible}
+.slide.on{opacity:1;visibility:visible;transform:none!important;filter:none!important;transition:transform 1.05s cubic-bezier(.16,.84,.24,1),opacity .6s ease .05s,filter .75s ease,visibility 0s;z-index:2}
 .slide>*{will-change:transform}
-.r{opacity:0;transform:translateY(32px) skewY(2deg);transition:all .75s cubic-bezier(.2,.8,.2,1)}
-.on .r{opacity:1;transform:none;transition-delay:calc(.2s + var(--i,0)*.07s)}
+.r{opacity:0;transform:translateY(38px) skewY(2.5deg);transition:all .75s cubic-bezier(.2,.8,.2,1)}
+.on .r{opacity:1;transform:none;transition-delay:calc(.2s + var(--i,0)*.08s)}
 
 /* Typography */
-h1,h2,h3{font-family:Unbounded,sans-serif;line-height:1.08}
-h1{font-size:clamp(30px,4.8vw,74px);font-weight:900;letter-spacing:-.03em;background:linear-gradient(100deg,#fff 20%,var(--ac) 58%,var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:sh 6s linear infinite}
-h2{font-size:clamp(22px,3vw,46px);font-weight:800;letter-spacing:-.025em;margin-bottom:2.2vh;color:#fff}
-h2 span{color:var(--ac)}
-h3{font-size:1.02em;font-weight:700;margin-bottom:.4em;color:var(--ac)}
+h1,h2,h3{font-family:Unbounded,sans-serif;line-height:1.06}
+h1{font-size:clamp(32px,5.6vw,84px);font-weight:900;letter-spacing:-.035em;background:linear-gradient(100deg,#fff 22%,var(--ac) 58%,var(--am));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:sh 5s linear infinite;filter:drop-shadow(0 0 24px rgba(0,255,136,.25))}
+h2{font-size:clamp(24px,3.6vw,54px);font-weight:800;letter-spacing:-.03em;margin-bottom:2.8vh;color:#fff;text-shadow:0 0 28px rgba(0,0,0,.6)}
+h3{font-weight:700;letter-spacing:-.01em;font-size:1.1em;margin-bottom:.45em;color:var(--ac)}
 @keyframes sh{to{background-position:-200% 0}}
-.tag{font:700 .76em Unbounded,sans-serif;color:var(--ac2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.8vh}
-.sub{color:var(--mut);font-size:1.08em;max-width:46em;margin-bottom:2.2vh}
+.tag{font:700 .78em Unbounded,sans-serif;color:var(--am);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1vh}
+.sub{color:var(--mut);font-size:1.15em;max-width:36em;margin-top:1.5vh}
 
-/* Layout Grids & Cards */
-.grid{display:grid;gap:1.1vw;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.grid.c2{grid-template-columns:1fr 1fr}
-.grid.c3{grid-template-columns:repeat(3,1fr)}
-.grid.c4{grid-template-columns:repeat(4,1fr)}
-.card{border-radius:18px;border:1px solid rgba(255,255,255,.11);background:linear-gradient(150deg,rgba(255,255,255,.075),rgba(255,255,255,.018));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 24px 50px -24px rgba(0,0,0,.8);padding:1.15em 1.25em;backdrop-filter:blur(14px);position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
-.card:hover{transform:translateY(-6px);border-color:var(--ac)}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.13),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+/* 3D Metallic Cards */
+.grid{display:grid;gap:1.5vw;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{border-radius:20px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(150deg,rgba(255,255,255,.085),rgba(255,255,255,.018));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 28px 55px -25px rgba(0,0,0,.85);padding:1.45em;backdrop-filter:blur(14px);position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .22s ease-out,border-color .3s,box-shadow .3s}
+.card:hover{border-color:var(--ac);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 50px -15px rgba(0,0,0,.9),0 0 28px rgba(0,255,136,.18)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.16),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
 .card:hover::before{opacity:1}
-.card.gold{border-color:rgba(232,201,138,.4)}.card.gold h3{color:#e8c98a}
-.card.red{border-color:rgba(255,61,107,.4)}.card.red h3{color:#ff547a}
-.card.cyan{border-color:rgba(0,229,255,.4)}.card.cyan h3{color:#00e5ff}
-.card.purple{border-color:rgba(196,122,255,.4)}.card.purple h3{color:#c47aff}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.12) 50%,transparent 60%);transform:translateX(-120%);transition:transform .75s;pointer-events:none}
+.card:hover::after{transform:translateX(120%)}
+.card.hot{border-color:rgba(232,201,138,.4)}.card.hot h3{color:var(--am)}
+.card.pink h3{color:var(--mg)}
 
 ul{list-style:none}
-li{padding:.22em 0 .22em 1.25em;position:relative;font-size:.94em}
-li::before{content:"";position:absolute;left:0;top:.72em;width:.5em;height:.5em;border-radius:50%;background:var(--ac);box-shadow:0 0 10px var(--ac)}
-.card.gold li::before{background:#e8c98a;box-shadow:0 0 10px #e8c98a}
-.card.red li::before{background:#ff547a;box-shadow:0 0 10px #ff547a}
-.card.cyan li::before{background:#00e5ff;box-shadow:0 0 10px #00e5ff}
-.card.purple li::before{background:#c47aff;box-shadow:0 0 10px #c47aff}
+li{padding:.26em 0 .26em 1.35em;position:relative}
+li::before{content:"";position:absolute;left:0;top:.8em;width:.55em;height:.55em;border-radius:50%;background:var(--ac);box-shadow:0 0 12px var(--ac)}
+.hot li::before{background:var(--am);box-shadow:0 0 12px var(--am)}
+.pink li::before{background:var(--mg);box-shadow:0 0 12px var(--mg)}
+.chip{display:inline-block;padding:.35em .9em;border:1px solid rgba(255,255,255,.16);border-radius:99px;margin:.25em .3em .25em 0;background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.02));backdrop-filter:blur(10px);font-weight:600;box-shadow:0 0 14px rgba(0,0,0,.35)}
+.big{font-family:Unbounded;font-size:2.1em;font-weight:900;color:var(--am);line-height:1}
 
-.chip{display:inline-block;padding:.3em .85em;border:1px solid rgba(255,255,255,.18);border-radius:99px;margin:.2em .3em .2em 0;background:rgba(255,255,255,.06);font-weight:700;font-size:.82em}
-.chip.perm{border-color:#00ff88;color:#9ff5cb;background:rgba(0,255,136,.12)}
-.chip.temp{border-color:#e8c98a;color:#ffe6b3;background:rgba(232,201,138,.12)}
-.chip.alt{border-color:#c47aff;color:#e5c7ff;background:rgba(196,122,255,.12)}
+/* Flow & Waves */
+.flow{display:flex;align-items:center;gap:.6vw;flex-wrap:wrap;margin-bottom:2.8vh;position:relative}
+.flow::after{content:"";position:absolute;top:50%;left:0;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 0 22px 6px var(--ac);animation:trav 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes trav{from{left:0}to{left:calc(100% - 14px)}}
+.node{flex:1;min-width:130px;text-align:center;padding:1em .6em;border-radius:14px;border:1px solid var(--ac);background:rgba(0,255,136,.07);font-weight:800;animation:pu 2.4s ease-in-out infinite;animation-delay:calc(var(--k)*.4s)}
+.node small{display:block;font-weight:600;color:var(--mut);font-size:.7em;margin-top:.3em}
+.arrow{color:var(--ac);font-size:1.6em;animation:mv 1s ease-in-out infinite alternate}
+@keyframes pu{50%{box-shadow:0 0 28px rgba(0,255,136,.45);transform:scale(1.04)}}
+@keyframes mv{to{transform:translateX(6px)}}
+svg.wave{width:100%;height:86px;margin:.5em 0}
+svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:600;animation:dr 3s linear infinite}
+@keyframes dr{to{stroke-dashoffset:-600}}
 
-/* Cover & Doom 3D Mask */
-.cover{display:grid;grid-template-columns:1.35fr 1fr;gap:3vw;align-items:center}
-.doom-wrap{position:relative;width:min(38vh,300px);height:min(40vh,320px);margin:0 auto;transform-style:preserve-3d;animation:doomFloat 4.2s ease-in-out infinite;filter:drop-shadow(0 0 34px rgba(0,255,136,.45))}
-@keyframes doomFloat{0%,100%{transform:translateY(0) rotateY(-7deg) rotateX(3deg)}50%{transform:translateY(-14px) rotateY(7deg) rotateX(-3deg)}}
-.doom-svg{width:100%;height:100%;overflow:visible}
-.doom-eye{fill:#b8ffdc;filter:drop-shadow(0 0 8px #00ff88) drop-shadow(0 0 18px #00ff88);animation:eyeGlow 2s ease-in-out infinite alternate}
-@keyframes eyeGlow{from{opacity:.75;transform:scale(.96)}to{opacity:1;transform:scale(1.06)}}
-.doom-scan{animation:scanDown 3s linear infinite;opacity:.45}
-@keyframes scanDown{0%{transform:translateY(-90px);opacity:0}20%{opacity:.55}80%{opacity:.55}100%{transform:translateY(110px);opacity:0}}
-
-/* Marvel Background Visual Props */
-.portal-ring{position:absolute;right:4vw;top:14vh;width:min(32vw,340px);aspect-ratio:1;border-radius:50%;border:3px dashed #ff9900;box-shadow:0 0 40px #ff6600,inset 0 0 30px #ff9900;opacity:.26;animation:spin 14s linear infinite;pointer-events:none;z-index:-1}
-.portal-ring::after{content:"";position:absolute;inset:12%;border-radius:50%;border:2px dotted #ffd24c;animation:spin 9s linear infinite reverse}
-.hud-ring{position:absolute;right:5vw;bottom:10vh;width:min(28vw,300px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(0,229,255,.35);box-shadow:0 0 35px rgba(0,229,255,.2);opacity:.28;animation:spin 22s linear infinite;pointer-events:none;z-index:-1}
-.hud-ring::before{content:"";position:absolute;inset:16%;border-radius:50%;border:3px dashed rgba(0,229,255,.5);animation:spin 12s linear infinite reverse}
+/* Cover & Orbit */
+.cover{display:grid;grid-template-columns:1.3fr 1fr;gap:4vw;align-items:center}
+.orbit{position:relative;width:100%;max-width:410px;aspect-ratio:1;justify-self:center}
+.orbit .rg1,.orbit .rg2{position:absolute;border-radius:50%;border:1px dashed rgba(0,255,136,.35)}.rg1{inset:0}.rg2{inset:24%;border-style:solid;border-color:rgba(232,201,138,.35)}
+.core{position:absolute;inset:34%;border-radius:50%;display:grid;place-content:center;text-align:center;font:800 1.15em Unbounded;background:radial-gradient(circle at 30% 30%,rgba(0,255,136,.35),rgba(4,20,14,.6));border:1.5px solid var(--ac);box-shadow:0 0 70px rgba(0,255,136,.4)}
+.core small{font:600 .55em Manrope;color:#c8ffe5}
+.ob{position:absolute;inset:0;animation:spin 24s linear infinite}.ob>i{position:absolute;inset:0;transform:rotate(var(--a))}
+.ob>i>b{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:.45em .9em;border-radius:99px;font:600 .78em Manrope;white-space:nowrap;background:linear-gradient(150deg,rgba(0,255,136,.18),rgba(4,16,12,.75));border:1px solid rgba(0,255,136,.4);backdrop-filter:blur(8px);animation:cs 24s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+@keyframes cs{from{transform:translate(-50%,-50%) rotate(calc(-1*var(--a)))}to{transform:translate(-50%,-50%) rotate(calc(-1*var(--a) - 360deg))}}
 
-/* Comparison Table */
-.tb{width:100%;border-collapse:separate;border-spacing:0 .4em;font-size:clamp(11px,1vw,15px)}
-.tb th{text-align:left;color:var(--ac2);font:700 .95em Unbounded,sans-serif;padding:.3em .9em}
-.tb td{padding:.48em .9em;background:linear-gradient(150deg,rgba(255,255,255,.075),rgba(255,255,255,.02));border-top:1px solid rgba(255,255,255,.06)}
-.tb td:first-child{border-radius:10px 0 0 10px;font-weight:700;color:#fff}
-.tb td:last-child{border-radius:0 10px 10px 0;color:#ffe6b3;font-weight:600}
+/* Marvel Background Props */
+.portal-ring{position:absolute;right:3vw;top:12vh;width:min(32vw,340px);aspect-ratio:1;border-radius:50%;border:3px dashed #ff9900;box-shadow:0 0 45px #ff6600,inset 0 0 35px #ff9900;opacity:.28;animation:spin 12s linear infinite;pointer-events:none;z-index:-1}
+.portal-ring::after{content:"";position:absolute;inset:12%;border-radius:50%;border:2px dotted #ffd24c;animation:spin 8s linear infinite reverse}
+.hud-ring{position:absolute;right:4vw;bottom:9vh;width:min(28vw,310px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(0,229,255,.35);box-shadow:0 0 35px rgba(0,229,255,.22);opacity:.28;animation:spin 20s linear infinite;pointer-events:none;z-index:-1}
+.hud-ring::before{content:"";position:absolute;inset:16%;border-radius:50%;border:3px dashed rgba(0,229,255,.5);animation:spin 11s linear infinite reverse}
 
-/* Finale Slide */
-.finale{align-items:center;text-align:center}
-.doom-aura{position:absolute;left:50%;top:45%;width:60vmin;height:60vmin;margin:-30vmin;border-radius:50%;background:radial-gradient(circle,rgba(0,255,136,.26),rgba(12,90,48,.1) 50%,transparent 72%);filter:blur(20px);animation:pulse 3.5s ease-in-out infinite;z-index:-2}
-@keyframes pulse{0%,100%{transform:scale(.95);opacity:.75}50%{transform:scale(1.16);opacity:1}}
-.doom-ring{position:absolute;left:50%;top:45%;width:54vmin;height:54vmin;margin:-27vmin;border-radius:50%;border:1.5px dashed rgba(0,255,136,.42);animation:spin 24s linear infinite;z-index:-1;pointer-events:none}
-.doom-ring.r2{width:68vmin;height:68vmin;margin:-34vmin;border:1px solid rgba(232,201,138,.25);animation:spin 38s linear infinite reverse}
+/* Diagrams, Images & Quiz */
+.im{display:block;width:100%;height:14vh;object-fit:contain;background:#eef3f9;border-radius:14px;margin-bottom:.8em;padding:.3em}
+.imr{display:flex;gap:.6em;margin-bottom:.8em}.imr .im{margin:0;flex:1;min-width:0}
+.mini{padding:1em 1.2em}.mini h3{font-size:1em}
+.dg{display:block;width:100%;height:auto;max-height:15vh;margin-bottom:.6em}.dg.big{max-height:none;margin:0}
+.dg text{fill:#e9f1ff;font:600 9px Manrope,sans-serif}.dg text.m{fill:#8fa1bf;font-size:7.5px}
+.tree{width:100%;max-height:50vh}
+.tree text{fill:#e9f1ff;font:600 11px Manrope,sans-serif}.tree .ex{fill:#8fa1bf;font-size:9px;font-weight:600}
+.tree rect{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.25)}.tree .root rect{fill:rgba(0,255,136,.18);stroke:#00ff88}.tree .l1 rect{stroke:#8fd8ff}.tree .l2 rect{stroke:#e8c98a}
+.tl{fill:none;stroke:rgba(0,255,136,.5);stroke-width:1.5;stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1s ease}
+.on .tl{stroke-dashoffset:0;transition-delay:calc(.45s + var(--i)*.09s)}
+.tn{opacity:0;transition:opacity .7s ease}.on .tn{opacity:1;transition-delay:calc(.55s + var(--i)*.1s)}
+.q button{display:block;width:100%;margin:.5em 0;padding:.7em 1em;border-radius:12px;border:1px solid var(--ln);background:rgba(255,255,255,.05);color:var(--ink);font:600 1em Manrope;text-align:left;cursor:none;transition:.25s}
+.q button:hover{border-color:var(--ac);transform:translateX(6px)}
+.q button.ok{background:rgba(0,255,136,.25);border-color:#00ff88;animation:pu .6s}
+.q button.no{background:rgba(255,61,107,.24);border-color:#ff3d6b;animation:shk .4s}
+@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* ========== DR. DOOM 3D FINALE SLIDE ========== */
+.doom-slide{align-items:center;text-align:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(0,255,136,.2),rgba(5,18,12,.94) 55%,#020604 100%)}
+.doom-aura{position:absolute;left:50%;top:42%;width:60vmin;height:60vmin;margin:-30vmin;border-radius:50%;background:radial-gradient(circle,rgba(0,255,136,.32),rgba(12,90,48,.12) 50%,transparent 72%);filter:blur(20px);animation:doomPulse 3.2s ease-in-out infinite;z-index:-2}
+@keyframes doomPulse{0%,100%{transform:scale(.95);opacity:.75}50%{transform:scale(1.2);opacity:1}}
+.doom-ring{position:absolute;left:50%;top:42%;width:52vmin;height:52vmin;margin:-26vmin;border-radius:50%;border:2px dashed rgba(0,255,136,.45);animation:spin 22s linear infinite;z-index:-1;pointer-events:none;box-shadow:0 0 40px rgba(0,255,136,.2)}
+.doom-ring.r2{width:68vmin;height:68vmin;margin:-34vmin;border:1px solid rgba(232,201,138,.28);animation:spin 34s linear infinite reverse}
+.doom-ring.r3{width:38vmin;height:38vmin;margin:-19vmin;border:2px dotted rgba(210,255,230,.4);animation:spin 14s linear infinite}
+.doom-wrap{position:relative;width:min(32vh,260px);height:min(34vh,280px);margin:0 auto 1.2vh;transform-style:preserve-3d;animation:doomFloat 4s ease-in-out infinite;filter:drop-shadow(0 0 36px rgba(0,255,136,.55))}
+@keyframes doomFloat{0%,100%{transform:translateY(0) rotateY(-8deg) rotateX(4deg)}50%{transform:translateY(-14px) rotateY(8deg) rotateX(-4deg)}}
+.doom-svg{width:100%;height:100%;overflow:visible}
+.doom-eye{fill:#c4ffe2;filter:drop-shadow(0 0 10px #00ff88) drop-shadow(0 0 22px #00ff88);animation:eyeGlow 1.8s ease-in-out infinite alternate}
+@keyframes eyeGlow{from{opacity:.75;transform:scale(.95)}to{opacity:1;transform:scale(1.08)}}
+.doom-scan{animation:scanDown 2.8s linear infinite;opacity:.5}
+@keyframes scanDown{0%{transform:translateY(-90px);opacity:0}20%{opacity:.6}80%{opacity:.6}100%{transform:translateY(110px);opacity:0}}
+.doom-ty{font:900 clamp(38px,7.8vw,122px)/1.02 Unbounded,sans-serif;letter-spacing:-.03em;perspective:900px;margin-top:.5vh}
+.doom-ty .w{display:inline-block;white-space:nowrap}
+.doom-ty .ch{display:inline-block;background:linear-gradient(180deg,#ffffff 15%,#a9b8c4 55%,#4f606c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(0,255,136,.45));opacity:0;transform:translateY(75px) rotateX(90deg) scale(.4)}
+.doom-ty .em .ch{background:linear-gradient(180deg,#d4ffea 10%,#00ff88 55%,#008f4c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px rgba(0,255,136,.9))}
+.on .doom-ty .ch{animation:chin 1s cubic-bezier(.2,.8,.2,1) forwards,wv 3s ease-in-out infinite;animation-delay:calc(.3s + var(--d)*.07s),calc(1.8s + var(--d)*.11s)}
+@keyframes chin{to{opacity:1;transform:none}}
+@keyframes wv{50%{transform:translateY(-11px)}}
+.doom-quote{color:#9ff5cb;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.82em;margin-top:1.4vh;text-shadow:0 0 16px rgba(0,255,136,.55)}
+.doom-chips .chip{border-color:rgba(0,255,136,.4);background:linear-gradient(150deg,rgba(0,255,136,.16),rgba(0,30,18,.5));color:#e6fff2;box-shadow:0 0 18px rgba(0,255,136,.18)}
 
 /* HUD & Presenter */
-.hud{position:fixed;bottom:2.4vh;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:0 4vw;pointer-events:none}
-.hud button{pointer-events:auto;cursor:pointer;background:rgba(255,255,255,.08);border:1px solid var(--ln);color:var(--ink);width:42px;height:42px;border-radius:50%;font-size:17px;backdrop-filter:blur(10px);transition:.25s}
-.hud button:hover{background:var(--ac);color:#000;transform:scale(1.12)}
-.dots{display:flex;gap:7px}
-.dots i{width:8px;height:8px;border-radius:50%;background:var(--ln);transition:.35s;pointer-events:auto;cursor:pointer}
-.dots i.a{width:28px;border-radius:8px;background:var(--ac);box-shadow:0 0 12px var(--ac)}
-#pres{position:fixed;left:2vw;top:2vh;z-index:70;width:min(360px,90vw);padding:1em 1.2em;border-radius:16px;background:rgba(4,10,8,.94);border:1px solid var(--ac);backdrop-filter:blur(14px);display:none;font-size:.85em}
-#pres.on{display:block}#pres b{color:var(--ac2)}#pres .t{font:900 1.6em Unbounded;color:var(--ac)}
+.hud{position:fixed;bottom:2.8vh;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:0 4vw;pointer-events:none}
+.hud button{pointer-events:auto;cursor:none;background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid var(--ln);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:18px;backdrop-filter:blur(10px);transition:.25s}
+.hud button:hover{background:var(--ac);color:#000;transform:scale(1.15)}
+.dots{display:flex;gap:8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--ln);transition:.35s;pointer-events:auto;cursor:none}
+.dots i.a{width:30px;border-radius:8px;background:var(--ac);box-shadow:0 0 14px var(--ac)}
+#pres{position:fixed;left:2vw;top:2vh;z-index:70;width:min(380px,90vw);padding:1em 1.2em;border-radius:16px;background:rgba(4,10,8,.94);border:1px solid var(--ac);backdrop-filter:blur(14px);display:none;font-size:.85em}
+#pres.on{display:block}#pres b{color:var(--am)}#pres .t{font:900 1.8em Unbounded;color:var(--ac)}
 
-/* Unique 3D Marvel Transitions per Slide */
-.slide[data-t="0"]:not(.on){transform:translateZ(-900px) scale(.72)}
-.slide[data-t="1"]:not(.on){transform:rotateX(-80deg)}
-.slide[data-t="2"]:not(.on){transform:scale(.2) rotate(180deg)} /* Strange Portal Spin */
-.slide[data-t="3"]:not(.on){transform:translateX(55vw) rotateY(-45deg) scale(.75)}
-.slide[data-t="4"]:not(.on){transform:rotateY(90deg)} /* Iron Man Flip */
-.slide[data-t="5"]:not(.on){transform:translateY(-65vh) rotateX(40deg)}
-.slide[data-t="6"]:not(.on){transform:scale(1.75)} /* Cosmic Warp */
-.slide[data-t="7"]:not(.on){transform:rotate(-18deg) scale(.45) translate(-20vw,12vh)} /* Scarlet Hex */
-.slide[data-t="8"]:not(.on){transform:translateY(65vh) rotateX(-40deg)}
-.slide[data-t="9"]:not(.on){transform:translateX(-55vw) rotateY(50deg) scale(.72)}
-.slide[data-t="10"]:not(.on){transform:translateZ(-1400px) scale(.3)} /* God Emperor Descent */
-.slide[data-t="11"]:not(.on){transform:rotateX(85deg)}
+/* Heavy 3D Marvel Transitions per Slide */
+.slide[data-t="0"]:not(.on){transform:translateZ(-1000px) scale(.65)}
+.slide[data-t="1"]:not(.on){transform:rotateX(-85deg)}
+.slide[data-t="2"]:not(.on){transform:rotateY(-95deg)}
+.slide[data-t="3"]:not(.on){transform:scale(.18) rotate(180deg)} /* Dr Strange Portal Spin */
+.slide[data-t="4"]:not(.on){transform:rotateY(90deg)}
+.slide[data-t="5"]:not(.on){transform:scale(1.6) rotateZ(-8deg)} /* Thor Strike */
+.slide[data-t="6"]:not(.on){transform:translateY(-70vh) rotateX(45deg)}
+.slide[data-t="7"]:not(.on){transform:rotate(-18deg) scale(.45) translate(-25vw,12vh)}
+.slide[data-t="8"]:not(.on){transform:translateY(70vh) rotateX(-45deg)}
+.slide[data-t="9"]:not(.on){transform:translateX(-55vw) rotateY(55deg) scale(.7)}
+.slide[data-t="10"]:not(.on){transform:scale(1.85)}
+.slide[data-t="11"]:not(.on){transform:rotateX(90deg)}
 .slide[data-t="12"]:not(.on){transform:translateX(40vw) rotate(14deg) scale(.75)}
-.slide[data-t="13"]:not(.on){transform:rotateY(-180deg) scale(.8)}
-.slide[data-t="14"]:not(.on){transform:translateZ(-1600px) scale(.25)}
+.slide[data-t="13"]:not(.on){transform:rotateY(-180deg) scale(.75)}
+.slide[data-t="14"]:not(.on){transform:translateZ(-1600px) scale(.2)}
 
-@media(max-width:850px){.cover,.grid.c2,.grid.c3,.grid.c4{grid-template-columns:1fr}.slide{padding:5vh 5vw 11vh;overflow-y:auto;justify-content:flex-start}.doom-wrap{width:190px;height:200px}}
+@media(max-width:750px){.cover{grid-template-columns:1fr}.orbit{max-width:220px}.slide{padding:5vh 6vw 12vh;overflow-y:auto}html,body{cursor:auto}}
 </style>
 </head>
 <body>
@@ -135,434 +166,361 @@ li::before{content:"";position:absolute;left:0;top:.72em;width:.5em;height:.5em;
 <canvas id="bg"></canvas>
 <div id="glow"></div>
 <div id="bar"></div>
-<div id="themeBadge">DR. DOOM // LATVERIA</div>
+<div id="mvBadge">DOOM // LATVERIA</div>
 
 <main class="stage" id="stage">
 
   <!-- SLIDE 1: COVER -->
-  <section class="slide on" data-marvel="doom" data-label="DR. DOOM // SOVEREIGN" data-ac="#00ff88">
+  <section class="slide on" data-mv="doom" data-lbl="DR. DOOM // SOVEREIGN" data-ac="#00ff88">
     <div class="cover">
       <div>
-        <p class="tag r" style="--i:0">Marvel Cinematic Documentary Dossier</p>
-        <h1 class="r" style="--i:1">DOCTOR DOOM</h1>
-        <p class="sub r" style="--i:2;color:#d6ebe2"><b>Victor von Doom</b> — Complete Superpowers, Sorcery, Technology, Cosmic Forms &amp; Reality-Warping Transformations.</p>
-        <div class="r" style="--i:3;margin-top:1.5vh">
-          <span class="chip perm">Monarch of Latveria</span>
-          <span class="chip temp">Master of Science &amp; Sorcery</span>
-          <span class="chip alt">God Emperor of Battleworld</span>
+        <p class="tag r" style="--i:0">1st Year Electronics</p>
+        <h1 class="r" style="--i:1">Classification of Sensors</h1>
+        <p class="sub r" style="--i:2">How machines feel the real world, from heat and light to distance and gas.</p>
+        <div class="r" style="--i:3;margin-top:3vh">
+          <span class="chip">Saurabh Rupnar (07)</span>
+          <span class="chip">Samar Bhagat (13)</span>
+          <span class="chip">Parth Khsite (02)</span>
+          <span class="chip">Sairaj Misal (11)</span>
+          <span class="chip">Rupesh Sawant (25)</span>
         </div>
-        <p class="r" style="--i:4;margin-top:2.5vh;color:var(--mut);font-size:.9em">First Appearance: <b style="color:#fff">Fantastic Four #5 (July 1962)</b> · Created by Stan Lee &amp; Jack Kirby</p>
+        <p class="r" style="--i:4;margin-top:2vh;color:var(--mut)">Professor: <b style="color:var(--ink)">Sachin Shahare</b></p>
       </div>
-      <div class="doom-wrap r" style="--i:2">
-        <svg class="doom-svg" viewBox="0 0 260 280">
-          <defs>
-            <linearGradient id="hoodG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#196b42"/><stop offset="55%" stop-color="#0b3b24"/><stop offset="100%" stop-color="#04190f"/></linearGradient>
-            <linearGradient id="metalG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eef5f8"/><stop offset="35%" stop-color="#9aa8b4"/><stop offset="70%" stop-color="#53616c"/><stop offset="100%" stop-color="#2a333b"/></linearGradient>
-            <linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(0,255,136,0)"/><stop offset="50%" stop-color="rgba(0,255,136,.75)"/><stop offset="100%" stop-color="rgba(0,255,136,0)"/></linearGradient>
-            <clipPath id="maskClip"><path d="M68 92 Q130 56 192 92 L188 188 L158 232 L130 242 L102 232 L72 188 Z"/></clipPath>
-          </defs>
-          <path d="M130 10 C58 12 20 80 18 185 L44 265 L86 248 L130 260 L174 248 L216 265 L242 185 C240 80 202 12 130 10 Z" fill="url(#hoodG)" stroke="#00ff88" stroke-width="1.6" stroke-opacity=".6"/>
-          <path d="M130 34 C74 36 48 92 48 182 L76 238 L130 250 L184 238 L212 182 C212 92 186 36 130 34 Z" fill="#030a07"/>
-          <path d="M68 92 Q130 56 192 92 L188 188 L158 232 L130 242 L102 232 L72 188 Z" fill="url(#metalG)" stroke="#d7e4ec" stroke-width="1.5"/>
-          <path d="M130 68 L130 238" stroke="#222b32" stroke-width="2.2" opacity=".65"/>
-          <polygon points="82,126 120,136 116,149 85,143" fill="#040807"/><polygon points="178,126 140,136 144,149 175,143" fill="#040807"/>
-          <polygon class="doom-eye" points="88,131 116,138 113,145 90,141"/><polygon class="doom-eye" points="172,131 144,138 147,145 170,141"/>
-          <path d="M96 182 L164 182 L156 222 L130 230 L104 222 Z" fill="#1b2329" stroke="#9ab0bd" stroke-width="1.4"/>
-          <g stroke="#00ff88" stroke-width="2" stroke-linecap="round"><line x1="108" y1="190" x2="108" y2="215"/><line x1="119" y1="189" x2="119" y2="218"/><line x1="130" y1="188" x2="130" y2="221"/><line x1="141" y1="189" x2="141" y2="218"/><line x1="152" y1="190" x2="152" y2="215"/></g>
-          <g clip-path="url(#maskClip)"><rect class="doom-scan" x="60" y="130" width="140" height="22" fill="url(#scanG)"/></g>
-        </svg>
+      <div class="orbit r" style="--i:2">
+        <i class="rg1"></i><i class="rg2"></i>
+        <div class="core">MCU<small>the brain</small></div>
+        <div class="ob">
+          <i style="--a:0deg"><b>Temperature</b></i>
+          <i style="--a:60deg"><b>Light</b></i>
+          <i style="--a:120deg"><b>Motion</b></i>
+          <i style="--a:180deg"><b>Gas</b></i>
+          <i style="--a:240deg"><b>Pressure</b></i>
+          <i style="--a:300deg"><b>Distance</b></i>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 2: INTRODUCTION -->
-  <section class="slide" data-marvel="doom" data-label="ORIGIN // LATVERIA" data-ac="#00ff88">
-    <p class="tag r" style="--i:0">01 · Introduction</p>
-    <h2 class="r" style="--i:1">Who is <span>Victor von Doom</span>?</h2>
-    <div class="grid c2">
-      <div class="card r" style="--i:2">
-        <h3>Identity &amp; Creators</h3>
-        <ul>
-          <li><b>Real Name:</b> Victor von Doom, Supreme Monarch of Latveria.</li>
-          <li><b>Debut:</b> <i>Fantastic Four #5</i> (1962), created by Stan Lee &amp; Jack Kirby.</li>
-          <li><b>Role in Marvel:</b> Arch-nemesis of the Fantastic Four and a prime threat to the Avengers, X-Men, and Doctor Strange.</li>
-        </ul>
-      </div>
-      <div class="card gold r" style="--i:3">
-        <h3>Tragic Origin &amp; Rivalry</h3>
-        <ul>
-          <li><b>Roots:</b> Born to a Latverian Romani tribe; his mother Cynthia lost her soul to Mephisto, driving Doom to master both science and magic.</li>
-          <li><b>The Scar:</b> At Empire State University, his interdimensional machine exploded—Doom blamed <b>Reed Richards</b> for pointing out a flaw.</li>
-          <li><b>The Iron Mask:</b> Forged his iconic armor with Tibetan monks, placing the burning mask onto his face before it cooled.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 3: MAGICAL POWERS (DOCTOR STRANGE PORTAL THEME) -->
-  <section class="slide" data-marvel="strange" data-label="THEME: DR. STRANGE PORTAL" data-ac="#ff9900">
-    <div class="portal-ring"></div>
-    <p class="tag r" style="--i:0">02 · Mystical Arts</p>
-    <h2 class="r" style="--i:1">Magical Powers &amp; <span>Sorcery</span></h2>
-    <p class="sub r" style="--i:2">Trained by Tibetan monks and Morgan le Fay; runner-up for Sorcerer Supreme (<i>Triumph and Torment</i>).</p>
-    <div class="grid c3">
-      <div class="card gold r" style="--i:3">
-        <h3>Offensive &amp; Energy</h3>
-        <ul>
-          <li><b>Spell Casting:</b> Incantations of the Vishanti, Crimson Bands of Cyttorak, and dark hexes.</li>
-          <li><b>Energy Projection:</b> Fires eldritch blasts capable of staggering cosmic beings.</li>
-          <li><b>Weather Manipulation:</b> Summons localized storms and mystical lightning.</li>
-          <li><b>Mystical Binding:</b> Restrains superhumans with arcane energy chains.</li>
-        </ul>
-      </div>
-      <div class="card gold r" style="--i:4">
-        <h3>Space &amp; Planes</h3>
-        <ul>
-          <li><b>Teleportation:</b> Instantaneous relocation across continents.</li>
-          <li><b>Dimensional Travel:</b> Crosses into Mephisto's realm and other dimensions.</li>
-          <li><b>Magical Portals:</b> Tears open mystic rifts for travel or redirection.</li>
-          <li><b>Astral Projection:</b> Separates his spirit from his body to scout unseen.</li>
-        </ul>
-      </div>
-      <div class="card gold r" style="--i:5">
-        <h3>Defense &amp; Dark Arts</h3>
-        <ul>
-          <li><b>Magical Shields:</b> Arcane barriers that stack with his tech force fields.</li>
-          <li><b>Summoning:</b> Calls forth demonic hordes and extradimensional entities.</li>
-          <li><b>Dark Magic Knowledge:</b> Decades of forbidden grimoire mastery, rivaling Doctor Strange.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 4: MIND & CONSCIOUSNESS POWERS -->
-  <section class="slide" data-marvel="psychic" data-label="THEME: PSIONIC / MIND" data-ac="#c47aff">
-    <p class="tag r" style="--i:0">03 · Psionic &amp; Arcane Mastery</p>
-    <h2 class="r" style="--i:1">Mind &amp; <span>Consciousness</span> Powers</h2>
-    <div class="grid c2">
-      <div class="card purple r" style="--i:2">
-        <h3>Ovoid Mind-Transfer Technique</h3>
-        <ul>
-          <li><b>Origin:</b> Learned from the alien Ovoids in <i>Fantastic Four #10</i>.</li>
-          <li><b>Mind &amp; Body Switching:</b> Swaps consciousness with any target via direct eye contact.</li>
-          <li><b>Consciousness Transfer:</b> Used to escape certain death or infiltrate enemies in their own bodies.</li>
-          <li><b>Possession-Related Magic:</b> Combines mystic rituals with psionics to dominate weaker hosts.</li>
-        </ul>
-      </div>
-      <div class="card purple r" style="--i:3">
-        <h3>Mental Fortitude &amp; Control</h3>
-        <ul>
-          <li><b>Mental Resistance:</b> Indomitable willpower; resisted the Purple Man's pheromones at point-blank range (<i>Emperor Doom</i>) and Emma Frost's telepathy.</li>
-          <li><b>Hypnosis:</b> Uses hypnotic tech and mystic suggestion to bend targets to his will.</li>
-          <li><b>Memory Manipulation:</b> Erases or alters memories via neuro-tech and dark spells.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 5: ARMOR & PHYSICAL SUPERPOWERS (IRON MAN HUD THEME) -->
-  <section class="slide" data-marvel="ironman" data-label="THEME: IRON MAN HUD" data-ac="#00e5ff">
+  <!-- SLIDE 2: WHAT IS A SENSOR -->
+  <section class="slide" data-mv="ironman" data-lbl="STARK HUD // DEFINITION" data-ac="#00e5ff">
     <div class="hud-ring"></div>
-    <p class="tag r" style="--i:0">04 · Titanium Exoskeleton</p>
-    <h2 class="r" style="--i:1">Armor &amp; <span>Physical</span> Superpowers</h2>
-    <div class="grid c3">
-      <div class="card cyan r" style="--i:2">
-        <h3>Combat Augmentation</h3>
-        <ul>
-          <li><b>Superhuman Strength:</b> Nuclear-powered titanium armor lifts 10–25+ tons, trading blows with the Thing.</li>
-          <li><b>Superhuman Durability:</b> Withstands Hulk-level impacts, missiles, and extreme heat.</li>
-          <li><b>Energy Blasts:</b> Concussive plasma and molecular-disruptor beams from gauntlets.</li>
-        </ul>
-      </div>
-      <div class="card cyan r" style="--i:3">
-        <h3>Shielding &amp; Mobility</h3>
-        <ul>
-          <li><b>Force Fields:</b> Personal energy shields capable of tanking blasts from Thor and Galactus's heralds.</li>
-          <li><b>Flight:</b> Twin waist-mounted jetpacks enable sustained supersonic flight.</li>
-          <li><b>Electrical Protection:</b> High-voltage defense grid shocks anyone grabbing the armor.</li>
-        </ul>
-      </div>
-      <div class="card cyan r" style="--i:4">
-        <h3>Survival &amp; Sensors</h3>
-        <ul>
-          <li><b>Life Support Systems:</b> Recycling air, water, and nutrients for deep-space or underwater survival.</li>
-          <li><b>Advanced Sensors:</b> Thermal, radar, mystic-energy, and biometric scanners built into the visor.</li>
-          <li><b>Defensive Tech:</b> Splinter of the True Cross embedded against vampires; EMP hardening.</li>
-        </ul>
-      </div>
+    <p class="tag r" style="--i:0">Definition</p>
+    <h2 class="r" style="--i:1">What is a sensor?</h2>
+    <p class="sub r" style="--i:2;font-size:1.45em;margin:0 0 3.5vh;color:var(--ink)">A sensor measures a <b style="color:var(--ac)">physical quantity</b> and converts it into an electrical signal that a person or an instrument can read. Simple idea: it is the eyes, ears and skin of a circuit.</p>
+    <div class="grid">
+      <div class="card r" style="--i:3"><h3>Key function</h3>Bridge between the physical world and digital systems.</div>
+      <div class="card hot r" style="--i:4"><h3>Output signals</h3>Voltage, current, charge or resistance, depending on the sensor.</div>
+      <div class="card pink r" style="--i:5"><h3>Applications</h3>Temperature monitoring, motion detection, pressure measurement, light sensing.</div>
     </div>
   </section>
 
-  <!-- SLIDE 6: SCIENTIFIC & TECHNOLOGICAL GENIUS -->
-  <section class="slide" data-marvel="tech" data-label="THEME: LATVERIAN TECH" data-ac="#00ff88">
-    <p class="tag r" style="--i:0">05 · Supreme Intellect</p>
-    <h2 class="r" style="--i:1">Scientific &amp; <span>Technological</span> Genius</h2>
-    <div class="grid c3">
-      <div class="card r" style="--i:2">
-        <h3>Robotics &amp; AI</h3>
-        <ul>
-          <li><b>Genius-Level Intelligence:</b> Top-two intellect on Earth alongside Reed Richards.</li>
-          <li><b>Doombot Creation:</b> Lifelike android doubles with his voice, armor, and partial AI—often believing they are the real Doom.</li>
-          <li><b>Advanced Robotics &amp; AI:</b> Autonomous armies policing Latveria.</li>
-        </ul>
+  <!-- SLIDE 3: SENSORS IN YOUR POCKET -->
+  <section class="slide" data-mv="spidey" data-lbl="SPIDER-SENSE // REAL LIFE" data-ac="#ff3d6b">
+    <p class="tag r" style="--i:0">Real life</p>
+    <h2 class="r" style="--i:1">Sensors in your pocket</h2>
+    <p class="sub r" style="--i:2;margin:0 0 2.8vh;color:var(--ink)">A smartphone carries 10+ sensors. You use them every day without noticing.</p>
+    <div class="grid">
+      <div class="card mini r" style="--i:3"><h3>Ambient light</h3>Auto-brightness</div>
+      <div class="card mini r" style="--i:4"><h3>Proximity</h3>Turns the screen off during a call</div>
+      <div class="card mini r" style="--i:5"><h3>Accelerometer</h3>Rotates the screen, counts steps</div>
+      <div class="card mini r" style="--i:6"><h3>Gyroscope</h3>Tilt control in games and AR</div>
+      <div class="card mini r" style="--i:7"><h3>Magnetometer</h3>Compass in maps</div>
+      <div class="card mini r" style="--i:8"><h3>Barometer</h3>Air pressure gives altitude</div>
+      <div class="card mini r" style="--i:9"><h3>Fingerprint</h3>Capacitive touch unlock</div>
+      <div class="card mini r" style="--i:10"><h3>Microphone</h3>Sound becomes a voltage signal</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: SIGNAL PATH (DR. STRANGE PORTAL) -->
+  <section class="slide" data-mv="strange" data-lbl="DR. STRANGE // PORTAL PATH" data-ac="#ff9900">
+    <div class="portal-ring"></div>
+    <p class="tag r" style="--i:0">Block diagram</p>
+    <h2 class="r" style="--i:1">Sensor signal path</h2>
+    <div class="flow r" style="--i:2">
+      <div class="node" style="--k:0">Physical input<small>temperature, light, force</small></div>
+      <span class="arrow">➜</span>
+      <div class="node" style="--k:1">Signal conditioning<small>amplify + filter</small></div>
+      <span class="arrow">➜</span>
+      <div class="node" style="--k:2">ADC<small>analog to 0s and 1s</small></div>
+      <span class="arrow">➜</span>
+      <div class="node" style="--k:3">Digital system<small>microcontroller reads it</small></div>
+    </div>
+    <div class="grid">
+      <div class="card r" style="--i:3"><h3>Excitation (Vcc)</h3>The supply that powers the sensor.</div>
+      <div class="card r" style="--i:4"><h3>Sensor element</h3>Detects the physical parameter and turns it into an electrical signal.</div>
+      <div class="card r" style="--i:5"><h3>Signal conditioning</h3>Amplifies, filters and cleans the weak, noisy signal.</div>
+      <div class="card r" style="--i:6"><h3>Output</h3>Analog or digital signal sent to the microcontroller.</div>
+      <div class="card r" style="--i:7"><h3>Ground (GND)</h3>Common reference for every voltage in the circuit.</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: CLASSIFICATION TREE -->
+  <section class="slide" data-mv="multiverse" data-lbl="MULTIVERSE // CLASSIFICATION" data-ac="#00ff88">
+    <p class="tag r" style="--i:0">The big picture</p>
+    <h2 class="r" style="--i:1">How sensors are classified</h2>
+    <div class="r" style="--i:2">
+      <svg class="tree" viewBox="0 0 800 250">
+        <path class="tl" style="--i:0" d="M400 38C400 61.0 100 61.0 100 84"/>
+        <path class="tl" style="--i:1" d="M400 38C400 61.0 300 61.0 300 84"/>
+        <path class="tl" style="--i:2" d="M400 38C400 61.0 500 61.0 500 84"/>
+        <path class="tl" style="--i:3" d="M400 38C400 61.0 700 61.0 700 84"/>
+        <path class="tl" style="--i:4" d="M100 114C100 137.0 55 137.0 55 160"/>
+        <path class="tl" style="--i:4" d="M100 114C100 137.0 145 137.0 145 160"/>
+        <path class="tl" style="--i:5" d="M300 114C300 137.0 255 137.0 255 160"/>
+        <path class="tl" style="--i:5" d="M300 114C300 137.0 345 137.0 345 160"/>
+        <path class="tl" style="--i:6" d="M500 114C500 137.0 500 137.0 500 160"/>
+        <path class="tl" style="--i:7" d="M700 114C700 137.0 655 137.0 655 160"/>
+        <path class="tl" style="--i:7" d="M700 114C700 137.0 745 137.0 745 160"/>
+        <g class="tn root" style="--i:0"><rect x="340.0" y="8" width="120" height="30" rx="9"/><text x="400" y="27" text-anchor="middle">Sensors</text></g>
+        <g class="tn l1" style="--i:2"><rect x="25.0" y="84" width="150" height="30" rx="9"/><text x="100" y="103" text-anchor="middle">By power source</text></g>
+        <g class="tn l1" style="--i:3"><rect x="225.0" y="84" width="150" height="30" rx="9"/><text x="300" y="103" text-anchor="middle">By output signal</text></g>
+        <g class="tn l1" style="--i:4"><rect x="425.0" y="84" width="150" height="30" rx="9"/><text x="500" y="103" text-anchor="middle">By what they measure</text></g>
+        <g class="tn l1" style="--i:5"><rect x="625.0" y="84" width="150" height="30" rx="9"/><text x="700" y="103" text-anchor="middle">By contact</text></g>
+        <g class="tn l2" style="--i:6"><rect x="13.0" y="160" width="84" height="30" rx="9"/><text x="55" y="179" text-anchor="middle">Active</text><text class="ex" x="55" y="206" text-anchor="middle">thermistor</text></g>
+        <g class="tn l2" style="--i:6"><rect x="103.0" y="160" width="84" height="30" rx="9"/><text x="145" y="179" text-anchor="middle">Passive</text><text class="ex" x="145" y="206" text-anchor="middle">thermocouple</text></g>
+        <g class="tn l2" style="--i:7"><rect x="213.0" y="160" width="84" height="30" rx="9"/><text x="255" y="179" text-anchor="middle">Analog</text><text class="ex" x="255" y="206" text-anchor="middle">LDR</text></g>
+        <g class="tn l2" style="--i:7"><rect x="303.0" y="160" width="84" height="30" rx="9"/><text x="345" y="179" text-anchor="middle">Digital</text><text class="ex" x="345" y="206" text-anchor="middle">shaft encoder</text></g>
+        <g class="tn l2" style="--i:8"><rect x="425.0" y="160" width="150" height="30" rx="9"/><text x="500" y="179" text-anchor="middle">Temp · Light · Pressure · Gas</text><text class="ex" x="500" y="206" text-anchor="middle">6 types in this talk</text></g>
+        <g class="tn l2" style="--i:9"><rect x="613.0" y="160" width="84" height="30" rx="9"/><text x="655" y="179" text-anchor="middle">Contact</text><text class="ex" x="655" y="206" text-anchor="middle">strain gauge</text></g>
+        <g class="tn l2" style="--i:9"><rect x="703.0" y="160" width="84" height="30" rx="9"/><text x="745" y="179" text-anchor="middle">Non-contact</text><text class="ex" x="745" y="206" text-anchor="middle">PIR, infrared</text></g>
+      </svg>
+    </div>
+    <p class="sub r" style="--i:12;margin-top:1vh;font-size:.95em">One sensor can sit in several branches at once. A thermocouple is passive, analog and contact.</p>
+  </section>
+
+  <!-- SLIDE 6: ACTIVE VS PASSIVE (THOR LIGHTNING) -->
+  <section class="slide" data-mv="thor" data-lbl="THOR // HIGH VOLTAGE" data-ac="#5ce1ff">
+    <p class="tag r" style="--i:0">Classification</p>
+    <h2 class="r" style="--i:1">Active vs passive sensors</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="card hot r" style="--i:2">
+        <h3>⚡ Active</h3>
+        <p>Needs an external supply (excitation). The output energy comes from the supply; the stimulus only changes it.</p>
+        <ul style="margin-top:1em"><li>Thermistors</li><li>Chemo-resistors</li><li>Pressure sensors</li><li>Light sensors</li></ul>
       </div>
       <div class="card r" style="--i:3">
-        <h3>Physics &amp; Time</h3>
-        <ul>
-          <li><b>Time Travel Technology:</b> Invented the <b>Time Platform</b> (<i>Fantastic Four #5</i>), sending the FF back to pirate eras.</li>
-          <li><b>Advanced Physics:</b> Master of quantum mechanics, zero-point energy, and dimensional gateways.</li>
-          <li><b>Surveillance Systems:</b> Global satellite and micro-drone spy networks.</li>
-        </ul>
-      </div>
-      <div class="card r" style="--i:4">
-        <h3>Bio-Tech &amp; Inventions</h3>
-        <ul>
-          <li><b>Genetic Engineering:</b> Mutated and cured complex biological anomalies.</li>
-          <li><b>Cybernetics &amp; Cloning:</b> Rebuilt damaged limbs and cloned bodies for backup.</li>
-          <li><b>Power Siphon Harness:</b> Device engineered to steal cosmic energy from gods.</li>
-        </ul>
+        <h3>🔋 Passive</h3>
+        <p>Self-generating. The output energy comes from the stimulus itself, so no supply is needed.</p>
+        <ul style="margin-top:1em"><li>Thermocouple (Seebeck effect)</li><li>Piezoelectric (pressure → charge)</li><li>Photovoltaic cells</li><li>Electromagnetic sensors</li></ul>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 7: COSMIC POWERS (SILVER SURFER / GALACTUS THEME) -->
-  <section class="slide" data-marvel="cosmic" data-label="THEME: POWER COSMIC" data-ac="#b46eff">
-    <p class="tag r" style="--i:0">06 · Borrowed Godhood</p>
-    <h2 class="r" style="--i:1"><span>Cosmic</span> Powers</h2>
-    <p class="sub r" style="--i:2">Not innate to standard Doom—acquired via his Power Siphon from the Silver Surfer (<i>FF #57–60</i>), Galactus, or the Beyonder (<i>Secret Wars 1984</i>).</p>
-    <div class="grid c2">
-      <div class="card purple r" style="--i:3">
-        <h3>Cosmic Energy &amp; Absorption</h3>
-        <ul>
-          <li><b>Power Cosmic:</b> Channels the fundamental energy of the universe through his armor.</li>
-          <li><b>Energy Absorption:</b> Drains raw cosmic, stellar, and dimensional energy into himself.</li>
-          <li><b>Cosmic Energy Manipulation:</b> Fires planet-shattering blasts and constructs shields of pure starlight.</li>
-          <li><b>Life Force Manipulation:</b> Can resurrect the dead or drain the vitality of living beings.</li>
-        </ul>
-      </div>
-      <div class="card purple r" style="--i:4">
-        <h3>Universal Control</h3>
-        <ul>
-          <li><b>Matter Manipulation:</b> Rearranges subatomic particles at will.</li>
-          <li><b>Space &amp; Time Manipulation:</b> Warps wormholes, freezes time, and traverses galaxies instantly.</li>
-          <li><b>Reality &amp; Memory Manipulation:</b> Rewrites local reality and erases planetary memories when amplified.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 8: REALITY-WARPING ABILITIES (SCARLET WITCH HEX THEME) -->
-  <section class="slide" data-marvel="scarlet" data-label="THEME: REALITY WARP" data-ac="#ff3d6b">
-    <p class="tag r" style="--i:0">07 · Multiversal Scale</p>
-    <h2 class="r" style="--i:1"><span>Reality-Warping</span> Abilities</h2>
-    <p class="sub r" style="--i:2">Achieved during cosmic ascensions—most notably with the Beyonder's power (1984) and the Beyonders' power via Molecule Man (<i>Secret Wars 2015</i>).</p>
-    <div class="grid c3">
-      <div class="card red r" style="--i:3">
-        <h3>Reality &amp; Matter</h3>
-        <ul>
-          <li><b>Reality Warping:</b> Alters existence with a single thought.</li>
-          <li><b>Matter Transmutation:</b> Turns enemies to glass, stone, or pure energy instantly.</li>
-        </ul>
-      </div>
-      <div class="card red r" style="--i:4">
-        <h3>Space-Time &amp; Dimensions</h3>
-        <ul>
-          <li><b>Dimensional Manipulation:</b> Merges dying universes into a single patchwork realm.</li>
-          <li><b>Space-Time Manipulation:</b> Controls the flow of eras and pocket dimensions.</li>
-        </ul>
-      </div>
-      <div class="card red r" style="--i:5">
-        <h3>Laws of Existence</h3>
-        <ul>
-          <li><b>Creation of Realities:</b> Built Battleworld from fragments of the destroyed Multiverse.</li>
-          <li><b>Alteration of Physical Laws:</b> Rewrites gravity, thermodynamics, and mortality itself.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 9: SPECIAL ABILITIES -->
-  <section class="slide" data-marvel="tactical" data-label="THEME: MASTER TACTICIAN" data-ac="#00ff88">
-    <p class="tag r" style="--i:0">08 · Tactical &amp; Hybrid Skills</p>
-    <h2 class="r" style="--i:1"><span>Special</span> Abilities</h2>
-    <div class="grid c2">
+  <!-- SLIDE 7: ANALOG VS DIGITAL (SCARLET WITCH CHAOS) -->
+  <section class="slide" data-mv="scarlet" data-lbl="SCARLET HEX // SIGNALS" data-ac="#ff3d6b">
+    <p class="tag r" style="--i:0">Classification</p>
+    <h2 class="r" style="--i:1">Analog vs digital sensors</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
       <div class="card r" style="--i:2">
-        <h3>Arcane &amp; Power Exploits</h3>
-        <ul>
-          <li><b>Demon Summoning:</b> Commands infernal beings while outsmarting demonic contracts.</li>
-          <li><b>Magical Protection:</b> Layers mystic wards over his Latverian castle and armor.</li>
-          <li><b>Power Absorption:</b> Repeatedly steals powers from Silver Surfer, Galactus, and Beyonders.</li>
-          <li><b>Time Travel &amp; Portals:</b> Combines tech Time Platform with mystic portals.</li>
-        </ul>
+        <h3>Analog</h3>Continuous in magnitude and time, like a dimmer knob.
+        <svg class="wave" viewBox="0 0 300 90"><path stroke="#ff3d6b" d="M0 45 C25 -10 50 -10 75 45 S125 100 150 45 S200 -10 225 45 S275 100 300 45"/></svg>
+        <ul><li>Continuous, proportional output</li><li>Needs an ADC for digital processing</li><li>Temperature, displacement, light intensity</li></ul>
       </div>
-      <div class="card gold r" style="--i:3">
-        <h3>Strategy &amp; Combat</h3>
-        <ul>
-          <li><b>Strategic Manipulation:</b> Plays multi-year chess games against heroes and villains alike.</li>
-          <li><b>Technological Duplication:</b> Reverse-engineers alien and Wakandan vibranium tech rapidly.</li>
-          <li><b>Advanced Combat Skills:</b> Trained in swordsmanship and hand-to-hand combat—killed a lion bare-handed in <i>Doomwar</i>.</li>
-        </ul>
+      <div class="card hot r" style="--i:3">
+        <h3>Digital</h3>Discrete steps or states, like a switch. More repeatable and easier to transmit.
+        <svg class="wave" viewBox="0 0 300 90"><path stroke="#e8c98a" d="M0 70 H30 V20 H80 V70 H120 V20 H150 V70 H200 V20 H240 V70 H300"/></svg>
+        <ul><li>Discrete output: 0 or 1</li><li>Connects directly to a microcontroller</li><li>Shaft encoder, contact switch</li></ul>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 10: FORMS & TRANSFORMATIONS -->
-  <section class="slide" data-marvel="multiverse" data-label="THEME: MULTIVERSE FORMS" data-ac="#e8c98a">
-    <p class="tag r" style="--i:0">09 · Evolution of Doom</p>
-    <h2 class="r" style="--i:1">Forms &amp; <span>Transformations</span></h2>
-    <div class="grid c3">
+  <!-- SLIDE 8: TEMPERATURE -->
+  <section class="slide" data-mv="torch" data-lbl="HUMAN TORCH // THERMAL" data-ac="#ff7b29">
+    <p class="tag r" style="--i:0">Sensor type 1</p>
+    <h2 class="r" style="--i:1">Temperature sensors</h2>
+    <div class="grid">
       <div class="card r" style="--i:2">
-        <span class="chip perm">PERMANENT</span>
-        <h3>Classic Doctor Doom</h3>
-        <p style="font-size:.9em;color:var(--mut)">Standard Victor von Doom: genius intellect, titanium armor, Doombots, Time Platform, and high-level sorcery.</p>
+        <div class="imr">
+          <img class="im" src="https://m.media-amazon.com/images/I/31fM609MzwL._SX342_SY445_QL70_FMwebp_.jpg" alt="Thermocouple" referrerpolicy="no-referrer" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='images/thermocouple.jpg'}else this.remove()">
+          <img class="im" src="https://m.media-amazon.com/images/I/31ZZpqtRS9L._SX342_SY445_QL70_FMwebp_.jpg" alt="Thermistor" referrerpolicy="no-referrer" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='images/thermistor.jpg'}else this.remove()">
+        </div>
+        <h3>Types</h3>Thermocouples, thermistors, RTDs, infrared sensors.
       </div>
-      <div class="card gold r" style="--i:3">
-        <span class="chip temp">TEMPORARY / SITUATIONAL</span>
-        <h3>Sorcerer Supreme Doom</h3>
-        <p style="font-size:.9em;color:var(--mut)">Enhanced magical forms—e.g., after making a pact with the Haazareth (<i>Unthinkable</i>) or claiming the mantle of Sorcerer Supreme (<i>Blood Hunt / One World Under Doom</i>).</p>
+      <div class="card hot r" style="--i:3"><h3>Working principle</h3>Resistance or voltage changes proportionally with temperature.<p style="margin-top:.6em;color:var(--mut)">Thermocouples handle the highest heat; thermistors give the best sensitivity.</p></div>
+      <div class="card pink r" style="--i:4"><h3>Key specs</h3><span class="big">−50 to 150°C</span><br>Accuracy ±0.5 to ±2°C</div>
+      <div class="card r" style="--i:5"><h3>Applications</h3>HVAC, industrial control, medical thermometers, weather stations.</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: THERMOCOUPLE -->
+  <section class="slide" data-mv="ironman" data-lbl="ARC REACTOR // SEEBECK" data-ac="#00e5ff">
+    <div class="hud-ring"></div>
+    <p class="tag r" style="--i:0">Inside a sensor</p>
+    <h2 class="r" style="--i:1">How a thermocouple works</h2>
+    <div class="grid" style="grid-template-columns:1.5fr 1fr;grid-auto-rows:min-content">
+      <div class="card r" style="--i:2;grid-row:span 3">
+        <svg class="dg big" viewBox="0 0 440 210">
+          <defs><filter id="gl"><feGaussianBlur stdDeviation="7"/></filter></defs>
+          <circle cx="70" cy="105" r="22" fill="#e8c98a" filter="url(#gl)"><animate attributeName="r" values="18;28;18" dur="1.6s" repeatCount="indefinite"/></circle>
+          <circle cx="70" cy="105" r="8" fill="#fff"/>
+          <path d="M70 105L330 62" stroke="#e8c98a" stroke-width="3" fill="none"/>
+          <path d="M70 105L330 148" stroke="#8fd8ff" stroke-width="3" fill="none"/>
+          <path d="M330 62H390V77M330 148H390V133" stroke="#5d6f8f" stroke-width="2" fill="none"/>
+          <circle cx="330" cy="62" r="5" fill="#0a0f1a" stroke="#e8c98a" stroke-width="2"/>
+          <circle cx="330" cy="148" r="5" fill="#0a0f1a" stroke="#8fd8ff" stroke-width="2"/>
+          <circle cx="390" cy="105" r="28" fill="rgba(255,255,255,.05)" stroke="#e9f1ff" stroke-width="1.5"/>
+          <line x1="390" y1="115" x2="390" y2="88" stroke="#e8c98a" stroke-width="2.5" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="-20 390 115;25 390 115;-20 390 115" dur="3s" repeatCount="indefinite"/></line>
+          <circle r="3.5" fill="#fff"><animateMotion dur="2.6s" repeatCount="indefinite" path="M70 105L330 62H390V77"/></circle>
+          <circle r="3.5" fill="#fff"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M390 133V148H330L70 105"/></circle>
+          <g stroke="#e8c98a" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M50 82q-6-8 0-16q6-8 0-16"><animate attributeName="opacity" values="0;1;0" dur="1.8s" repeatCount="indefinite"/></path>
+            <path d="M70 78q-6-8 0-16q6-8 0-16"><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin=".6s" repeatCount="indefinite"/></path>
+            <path d="M90 82q-6-8 0-16q6-8 0-16"><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="1.2s" repeatCount="indefinite"/></path>
+          </g>
+          <text x="70" y="148" text-anchor="middle">Hot junction</text><text x="70" y="161" text-anchor="middle" class="m">(touches the heat)</text>
+          <text x="175" y="74" fill="#e8c98a">Metal A</text><text x="175" y="140" fill="#8fd8ff">Metal B</text>
+          <text x="330" y="38" text-anchor="middle">Cold junction</text><text x="330" y="50" text-anchor="middle" class="m">(reference end)</text>
+          <text x="390" y="126" text-anchor="middle" class="m">mV</text><text x="390" y="172" text-anchor="middle">Voltage ∝ T(hot) − T(cold)</text>
+        </svg>
       </div>
-      <div class="card purple r" style="--i:4">
-        <span class="chip temp">BORROWED POWER</span>
-        <h3>Power Cosmic Doom</h3>
-        <p style="font-size:.9em;color:var(--mut)">Stole Silver Surfer's Power Cosmic (<i>FF #57</i>) and later Galactus's power, gaining temporary herald-level might.</p>
+      <div class="card hot r" style="--i:3"><h3>Seebeck effect</h3>Two different metals joined at one end make a small voltage when the two ends are at different temperatures.</div>
+      <div class="card r" style="--i:4"><h3>Passive sensor</h3>It generates its own voltage. No power supply needed.</div>
+      <div class="card pink r" style="--i:5"><h3>Wide range</h3>K-type works above 1000 °C. It needs a cold-junction reference to read absolute temperature.</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: PRESSURE & PROXIMITY -->
+  <section class="slide" data-mv="hulk" data-lbl="GAMMA FORCE // PRESSURE" data-ac="#3dff74">
+    <p class="tag r" style="--i:0">Sensor types 2 &amp; 3</p>
+    <h2 class="r" style="--i:1">Pressure &amp; proximity</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="card r" style="--i:2">
+        <svg class="dg" viewBox="0 0 260 112">
+          <path d="M40 28V86M200 28V86" stroke="#5d6f8f" stroke-width="2"/>
+          <path d="M40 56Q120 56 200 56" fill="none" stroke="#3dff74" stroke-width="3"><animate attributeName="d" dur="2.4s" repeatCount="indefinite" values="M40 56Q120 56 200 56;M40 56Q120 40 200 56;M40 56Q120 56 200 56"/></path>
+          <g stroke="#e8c98a" stroke-width="1.8" fill="none"><path d="M88 46l6-5 6 10 6-10 6 10 6-10 6 5H236"/><animateTransform attributeName="transform" type="translate" dur="2.4s" repeatCount="indefinite" values="0 0;0 -8;0 0"/></g>
+          <g stroke="#e8c98a" stroke-width="2" fill="none"><path d="M90 100V70M120 100V70M150 100V70M85 76l5-6 5 6M115 76l5-6 5 6M145 76l5-6 5 6"/><animate attributeName="opacity" values=".3;1;.3" dur="2.4s" repeatCount="indefinite"/></g>
+          <text x="88" y="30">Strain gauge</text><text x="206" y="68">Diaphragm</text><text x="238" y="42">Vout</text><text x="120" y="110" text-anchor="middle">Pressure (P)</text>
+        </svg>
+        <h3>Pressure</h3>
+        <p><b>Types:</b> Piezoresistive, capacitive, strain gauge. A strain gauge changes resistance when it stretches.</p>
+        <ul style="margin-top:.8em"><li>Tyre pressure monitoring</li><li>Altitude measurement in aircraft</li><li>Industrial process control</li><li>Blood pressure monitors</li></ul>
       </div>
-      <div class="card gold r" style="--i:5">
-        <span class="chip temp">BORROWED MULTIVERSAL</span>
-        <h3>God Emperor Doom</h3>
-        <p style="font-size:.9em;color:var(--mut)">Channeled the Beyonders' power via Molecule Man in <i>Secret Wars (2015)</i>—his absolute peak.</p>
+      <div class="card hot r" style="--i:3">
+        <img class="im" src="https://makerbazar.in/cdn/shop/articles/fgh.jpg?v=1593633765&width=500" alt="Ultrasonic sensor HC-SR04" referrerpolicy="no-referrer" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='images/ultrasonic.jpg'}else this.remove()">
+        <h3>Proximity</h3>
+        <p><b>Types:</b> Inductive, capacitive, ultrasonic, infrared. Ultrasonic: distance = speed × echo time ÷ 2.</p>
+        <ul style="margin-top:.8em"><li>Object detection in factories</li><li>Parking assistance</li><li>Touchless faucets</li><li>Phone screen wake-up</li></ul>
       </div>
-      <div class="card cyan r" style="--i:6;grid-column:span 2">
-        <span class="chip alt">ALTERNATE UNIVERSES / ARCS</span>
-        <h3>Notable Alternate Versions</h3>
-        <ul style="margin-top:.3em">
-          <li><b>Infamous Iron Man (Earth-616):</b> Reformed Doom wearing Tony Stark's armor to fight evil.</li>
-          <li><b>Doctor Doom 2099 (Earth-928):</b> Futuristic cyber-armored Doom conquering a dystopian USA.</li>
-          <li><b>Ultimate Doctor Doom (Earth-1610):</b> Victor Van Damme with metallic organic skin and goat-like legs.</li>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: LIGHT & MOTION -->
+  <section class="slide" data-mv="photon" data-lbl="PHOTON // LIGHT & MOTION" data-ac="#ffd04c">
+    <p class="tag r" style="--i:0">Sensor types 4 &amp; 5</p>
+    <h2 class="r" style="--i:1">Light &amp; motion</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="card r" style="--i:2">
+        <img class="im" src="https://upload.wikimedia.org/wikipedia/commons/d/d3/LDR-gs-2012.jpg" alt="LDR light sensor" referrerpolicy="no-referrer" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='images/ldr.jpg'}else this.remove()">
+        <h3>💡 Light</h3>
+        <p><b>Types:</b> Photodiodes, LDRs · <b style="color:var(--am)">400–700 nm</b> (visible light). An LDR's resistance drops in bright light.</p>
+        <ul style="margin-top:.8em"><li>Automatic lighting</li><li>Smartphone brightness</li><li>Solar garden lights</li><li>Security systems</li></ul>
+      </div>
+      <div class="card pink r" style="--i:3">
+        <img class="im" src="https://www.electronics-lab.com/wp-content/uploads/2021/03/002-3.jpg" alt="PIR motion sensor" referrerpolicy="no-referrer" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='images/pir.jpg'}else this.remove()">
+        <h3>🏃 Motion</h3>
+        <p><b>Types:</b> PIR, ultrasonic, microwave · <b style="color:var(--am)">5–20 m</b>. PIR senses the infrared change when a warm body moves.</p>
+        <ul style="margin-top:.8em"><li>Intrusion detection</li><li>Smart lighting</li><li>Gesture recognition</li><li>Fitness trackers</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: HUMIDITY & GAS -->
+  <section class="slide" data-mv="mysterio" data-lbl="MYSTERIO // GAS & MIST" data-ac="#00ffb3">
+    <p class="tag r" style="--i:0">Sensor types 6 &amp; 7</p>
+    <h2 class="r" style="--i:1">Humidity &amp; gas sensors</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="card r" style="--i:2">
+        <img class="im" src="https://fledge-iot.readthedocs.io/en/v2.1.0/_images/dht11.jpg" alt="DHT11 humidity sensor" referrerpolicy="no-referrer" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='images/dht11.jpg'}else this.remove()">
+        <h3>💧 Humidity</h3>
+        <p><b>Types:</b> Capacitive, resistive. Moisture changes the dielectric, so capacitance changes.</p>
+        <p class="big" style="margin:.4em 0">0–100% RH</p>
+        <ul><li>Weather monitoring</li><li>HVAC control</li><li>Industrial process control</li></ul>
+      </div>
+      <div class="card hot r" style="--i:3">
+        <img class="im" src="https://quartzcomponents.com/cdn/shop/products/MQ2-Gas-Sensor-Module.jpg?v=1645426240" alt="MQ-2 gas sensor" referrerpolicy="no-referrer" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='images/mq2.jpg'}else this.remove()">
+        <h3>🌫 Gas / air quality</h3>
+        <p><b>Detects:</b> CO₂, CO, NOₓ, O₃, particulate matter. Response time:</p>
+        <p class="big" style="margin:.4em 0">10–60 s</p>
+        <ul><li>Environmental monitoring</li><li>Industrial safety alerts</li><li>Smart building air quality</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 13: QUIZ -->
+  <section class="slide" data-mv="loki" data-lbl="LOKI // VARIANT QUIZ" data-ac="#00ff88">
+    <p class="tag r" style="--i:0">Quiz time</p>
+    <h2 class="r" style="--i:1">Test yourself</h2>
+    <div class="grid">
+      <div class="card q r" style="--i:2"><h3>A thermocouple is…</h3><button data-c="1">Passive</button><button>Active</button><button>Digital</button></div>
+      <div class="card q r" style="--i:3"><h3>An analog sensor output is…</h3><button>0 or 1 only</button><button data-c="1">Continuous</button><button>Always a pulse</button></div>
+      <div class="card q r" style="--i:4"><h3>Which block converts analog to digital?</h3><button>PIR</button><button>LDR</button><button data-c="1">ADC</button></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 14: CONCLUSION -->
+  <section class="slide" data-mv="wakanda" data-lbl="WAKANDA // FUTURE TECH" data-ac="#c9a7ff">
+    <p class="tag r" style="--i:0">Conclusion</p>
+    <h2 class="r" style="--i:1">Selection &amp; future trends</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="card r" style="--i:2">
+        <h3>📋 How to choose a sensor</h3>
+        <ul>
+          <li><b>Range &amp; accuracy:</b> match the application</li>
+          <li><b>Environment:</b> temperature, humidity, pressure</li>
+          <li><b>Power &amp; cost:</b> balance consumption and budget</li>
+          <li><b>Response &amp; reliability:</b> speed and long-term use</li>
+        </ul>
+      </div>
+      <div class="card hot r" style="--i:3">
+        <h3>🚀 Future trends</h3>
+        <ul>
+          <li><b>IoT:</b> real-time remote monitoring</li>
+          <li><b>MEMS:</b> tiny, ultra-precise sensors</li>
+          <li><b>AI analytics:</b> predictive intelligence</li>
+          <li><b>Wireless:</b> 5G, Bluetooth, LoRaWAN</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 11: GOD EMPEROR DOOM (SECRET WARS 2015) -->
-  <section class="slide" data-marvel="goddoom" data-label="THEME: GOD EMPEROR DOOM" data-ac="#ffe699">
-    <p class="tag r" style="--i:0">10 · Special Spotlight — Secret Wars (2015)</p>
-    <h2 class="r" style="--i:1"><span>God Emperor</span> Doom</h2>
-    <div class="grid c2">
-      <div class="card gold r" style="--i:2">
-        <h3>Ascension &amp; Battleworld</h3>
-        <ul>
-          <li><b>The Beyonders' Power:</b> As the Multiverse collapsed via Incursions, Doom, Doctor Strange, and Molecule Man ambushed the Beyonders. Molecule Man absorbed their omnipotent power and funneled it into Doom.</li>
-          <li><b>Battleworld:</b> Doom salvaged remnants of dying realities and fused them into one planet ruled as a divine empire.</li>
-          <li><b>Absolute Rule:</b> Worshipped as God; enforced order with an army of alternate-universe Thors (the Thor Corps).</li>
-        </ul>
-      </div>
-      <div class="card gold r" style="--i:3">
-        <h3>Omnipotence, Limits &amp; Defeat</h3>
-        <ul>
-          <li><b>Cosmic Feats:</b> Effortlessly killed Phoenix-powered Cyclops and ripped Thanos's skeleton out with one hand (<i>Secret Wars #8</i>).</li>
-          <li><b>Limitations:</b> Despite godhood, he was a conduit—dependent on Molecule Man—and subconsciously left his own face scarred.</li>
-          <li><b>Defeat:</b> In <i>Secret Wars #9</i>, Doom admitted Reed Richards would have done better with the power; Molecule Man transferred it to Reed, restoring the Multiverse.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 12: WEAPONS & EQUIPMENT -->
-  <section class="slide" data-marvel="ironman" data-label="THEME: DOOM ARMORY" data-ac="#00e5ff">
-    <p class="tag r" style="--i:0">11 · Arsenal of Latveria</p>
-    <h2 class="r" style="--i:1">Weapons &amp; <span>Equipment</span></h2>
-    <div class="grid c3">
-      <div class="card cyan r" style="--i:2">
-        <h3>Iconic Metal Armor</h3>
-        <p style="font-size:.92em;color:var(--mut)">Titanium-alloy nuclear suit lined with mystic wards, jetpacks, force fields, and biometric HUD.</p>
-      </div>
-      <div class="card cyan r" style="--i:3">
-        <h3>Energy Weapons</h3>
-        <p style="font-size:.92em;color:var(--mut)">Gauntlet plasma blasters, molecular expander, and concussive force-beam projectors.</p>
-      </div>
-      <div class="card gold r" style="--i:4">
-        <h3>Magical Artifacts</h3>
-        <p style="font-size:.92em;color:var(--mut)">Forbidden grimoires, True Cross splinter, and ancient mystic relics stored in Castle Doom.</p>
-      </div>
-      <div class="card r" style="--i:5">
-        <h3>Time Machine</h3>
-        <p style="font-size:.92em;color:var(--mut)">The iconic Time Platform—capable of sending subjects across centuries with pinpoint accuracy.</p>
-      </div>
-      <div class="card r" style="--i:6">
-        <h3>Doombots</h3>
-        <p style="font-size:.92em;color:var(--mut)">Decoy androids equipped with mini-blasters and personality matrices to fool heroes and assassins.</p>
-      </div>
-      <div class="card cyan r" style="--i:7">
-        <h3>Defensive Systems</h3>
-        <p style="font-size:.92em;color:var(--mut)">Electrified armor hull, orbital defense satellites, and Castle Doom's layered force-field dome.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 13: WEAKNESSES -->
-  <section class="slide" data-marvel="scarlet" data-label="THEME: FATAL FLAWS" data-ac="#ff3d6b">
-    <p class="tag r" style="--i:0">12 · Vulnerabilities</p>
-    <h2 class="r" style="--i:1">Doctor Doom's <span>Weaknesses</span></h2>
-    <div class="grid c2">
-      <div class="card red r" style="--i:2">
-        <h3>Psychological Flaws</h3>
-        <ul>
-          <li><b>Overconfidence &amp; Arrogance:</b> Believes himself infallible, often leaving openings for heroes to exploit.</li>
-          <li><b>Obsession with Reed Richards:</b> His hatred for Mr. Fantastic clouds his judgment and derails flawless plans.</li>
-          <li><b>Pride &amp; Ego:</b> Refuses to admit error; his own honor code sometimes forces him to spare or aid rivals.</li>
-        </ul>
-      </div>
-      <div class="card red r" style="--i:3">
-        <h3>Tactical &amp; Power Limits</h3>
-        <ul>
-          <li><b>Armor &amp; Tech Limits:</b> Extreme EMPs, magic-disruptors, or sustained Hulk/Thor-class assaults can damage his suit.</li>
-          <li><b>Dependence on Acquired Powers:</b> Cosmic forms (Silver Surfer, Beyonders) rely on external conduits like Molecule Man or unstable siphons.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 14: FINAL POWER ANALYSIS TABLE -->
-  <section class="slide" data-marvel="doom" data-label="THEME: POWER MATRIX" data-ac="#00ff88">
-    <p class="tag r" style="--i:0">13 · Comparative Matrix</p>
-    <h2 class="r" style="--i:1">Final Power <span>Analysis</span></h2>
-    <table class="tb r" style="--i:2">
-      <thead>
-        <tr>
-          <th>Category</th>
-          <th>Standard Doctor Doom (Earth-616)</th>
-          <th>God Emperor Doom (Secret Wars 2015)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Intelligence</td><td>Super-Genius (Top 2 on Earth)</td><td>Super-Genius + Near-Omniscient Awareness</td></tr>
-        <tr><td>Magic</td><td>Master Sorcerer (Sorcerer Supreme candidate)</td><td>Transcends Magic (Pure Omnipotent Will)</td></tr>
-        <tr><td>Technology</td><td>Titanium Armor, Doombots, Time Platform</td><td>Unneeded (Creates matter/tech by thought)</td></tr>
-        <tr><td>Physical Strength</td><td>Superhuman (10–25+ tons via armor)</td><td>Incalculable (One-shotted Thanos)</td></tr>
-        <tr><td>Durability</td><td>High (Armor + Force Fields)</td><td>Near-Invulnerable (Tanked Infinity Gauntlet)</td></tr>
-        <tr><td>Cosmic Power</td><td>None (Unless borrowed via Siphon)</td><td>Multiversal (Beyonders' Power via Molecule Man)</td></tr>
-        <tr><td>Reality Manipulation</td><td>Limited (Via specific spells/tech)</td><td>Absolute (Created &amp; ruled Battleworld)</td></tr>
-        <tr><td>Strategic Intelligence</td><td>Master Tactician &amp; Monarch</td><td>Supreme Ruler of a Patchwork Multiverse</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- SLIDE 15: FINAL SLIDE -->
-  <section class="slide finale" data-marvel="doom" data-label="FINALE // ALL HAIL DOOM" data-ac="#00ff88">
+  <!-- SLIDE 15: DR. DOOM 3D FINALE -->
+  <section class="slide doom-slide" data-mv="doomfinal" data-lbl="ALL HAIL DOOM // FINALE" data-ac="#00ff88">
     <div class="doom-aura"></div>
     <div class="doom-ring"></div>
     <div class="doom-ring r2"></div>
-    <p class="tag r" style="--i:0">Final Verdict</p>
-    <h1 class="r" style="--i:1;font-size:clamp(24px,3.8vw,56px);max-width:22em">DOCTOR DOOM – SCIENCE, MAGIC AND THE POWER OF A GOD</h1>
-    <p class="sub r" style="--i:2;color:#d6ebe2;margin:2.5vh auto;max-width:44em;font-size:1.12em">
-      Victor von Doom stands unmatched in Marvel Comics because he refuses to be limited by a single discipline. Combining <b>Reed Richards-level science</b>, <b>Doctor Strange-level sorcery</b>, an <b>unbreakable will</b>, and the ambition to seize the <b>power of gods</b>, Doom is not merely a villain—he is the ultimate benchmark of intelligence, versatility, and power in the Marvel Universe.
-    </p>
-    <div class="r" style="--i:3;margin-top:1.5vh">
-      <span class="chip perm">SCIENCE</span>
-      <span class="chip temp">SORCERY</span>
-      <span class="chip alt">COSMIC SOVEREIGNTY</span>
+    <div class="doom-ring r3"></div>
+
+    <div class="doom-wrap r" style="--i:0">
+      <svg class="doom-svg" viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hoodG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#196b42"/><stop offset="50%" stop-color="#0b3b24"/><stop offset="100%" stop-color="#04190f"/></linearGradient>
+          <linearGradient id="metalG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eef5f8"/><stop offset="35%" stop-color="#9aa8b4"/><stop offset="70%" stop-color="#53616c"/><stop offset="100%" stop-color="#2a333b"/></linearGradient>
+          <linearGradient id="metalDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6b7a86"/><stop offset="100%" stop-color="#1e252b"/></linearGradient>
+          <linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(0,255,136,0)"/><stop offset="50%" stop-color="rgba(0,255,136,.8)"/><stop offset="100%" stop-color="rgba(0,255,136,0)"/></linearGradient>
+          <clipPath id="maskClip"><path d="M68 92 Q130 56 192 92 L188 188 L158 232 L130 242 L102 232 L72 188 Z"/></clipPath>
+        </defs>
+        <path d="M130 10 C58 12 20 80 18 185 L44 265 L86 248 L130 260 L174 248 L216 265 L242 185 C240 80 202 12 130 10 Z" fill="url(#hoodG)" stroke="#00ff88" stroke-width="1.6" stroke-opacity=".6"/>
+        <path d="M130 34 C74 36 48 92 48 182 L76 238 L130 250 L184 238 L212 182 C212 92 186 36 130 34 Z" fill="#030a07"/>
+        <path d="M68 92 Q130 56 192 92 L188 188 L158 232 L130 242 L102 232 L72 188 Z" fill="url(#metalG)" stroke="#d7e4ec" stroke-width="1.5"/>
+        <path d="M130 68 L130 238" stroke="#222b32" stroke-width="2.2" opacity=".65"/>
+        <path d="M72 108 L118 122 L130 112 L142 122 L188 108 L184 134 L130 144 L76 134 Z" fill="url(#metalDark)" opacity=".72"/>
+        <polygon points="82,126 120,136 116,149 85,143" fill="#040807"/><polygon points="178,126 140,136 144,149 175,143" fill="#040807"/>
+        <polygon class="doom-eye" points="88,131 116,138 113,145 90,141"/><polygon class="doom-eye" points="172,131 144,138 147,145 170,141"/>
+        <path d="M96 182 L164 182 L156 222 L130 230 L104 222 Z" fill="#1b2329" stroke="#9ab0bd" stroke-width="1.4"/>
+        <g stroke="#00ff88" stroke-width="2" stroke-linecap="round"><line x1="108" y1="190" x2="108" y2="215"/><line x1="119" y1="189" x2="119" y2="218"/><line x1="130" y1="188" x2="130" y2="221"/><line x1="141" y1="189" x2="141" y2="218"/><line x1="152" y1="190" x2="152" y2="215"/></g>
+        <g clip-path="url(#maskClip)"><rect class="doom-scan" x="60" y="130" width="140" height="22" fill="url(#scanG)"/></g>
+      </svg>
     </div>
-    <p class="r" style="--i:4;margin-top:3vh;color:var(--ac);font:700 .85em Unbounded,sans-serif;letter-spacing:.16em">THANK YOU · ANY QUESTIONS?</p>
+
+    <div class="doom-ty" aria-label="Thank You">
+      <span class="w"><span class="ch" style="--d:0">T</span><span class="ch" style="--d:1">H</span><span class="ch" style="--d:2">A</span><span class="ch" style="--d:3">N</span><span class="ch" style="--d:4">K</span></span>
+      <span class="w em"><span class="ch" style="--d:5">Y</span><span class="ch" style="--d:6">O</span><span class="ch" style="--d:7">U</span></span>
+    </div>
+    <p class="doom-quote r" style="--i:5">“DOOM COMMANDS PRECISION — ANY QUESTIONS?”</p>
+    <div class="doom-chips r" style="--i:7;margin-top:2.2vh">
+      <span class="chip">Saurabh</span><span class="chip">Samar</span><span class="chip">Parth</span><span class="chip">Sairaj</span><span class="chip">Rupesh</span>
+    </div>
   </section>
 
 </main>
@@ -576,37 +534,33 @@ li::before{content:"";position:absolute;left:0;top:.72em;width:.5em;height:.5em;
 <canvas id="fx"></canvas>
 
 <script>
-const S=[...document.querySelectorAll('.slide')],N=S.length,dots=document.getElementById('dots'),bar=document.getElementById('bar'),badge=document.getElementById('themeBadge'),aur=document.getElementById('aur');
+const S=[...document.querySelectorAll('.slide')],N=S.length,dots=document.getElementById('dots'),bar=document.getElementById('bar'),badge=document.getElementById('mvBadge'),aur=document.getElementById('aur');
 let cur=0,lock=false;
-S.forEach((s,i)=>{
-  s.dataset.t=i;
-  const d=document.createElement('i');d.onclick=()=>go(i);dots.appendChild(d);
-});
+S.forEach((s,i)=>{s.dataset.t=i;const d=document.createElement('i');d.onclick=()=>go(i);dots.appendChild(d)});
 
 const NOTES=[
-  'Cover: Introduce Victor von Doom — Science, Sorcery & Godhood.',
-  'Origin: Latveria, Fantastic Four #5 (1962), rivalry with Reed Richards.',
-  'Magic: Dr. Strange portal theme — highlight Triumph and Torment.',
-  'Mind Powers: Ovoid Mind-Transfer (FF #10) and mental resistance.',
-  'Armor: Iron Man HUD theme — titanium suit, strength, force fields.',
-  'Genius: Doombots, Time Platform (FF #5), AI & surveillance.',
-  'Cosmic: Clarify these are BORROWED powers (Silver Surfer, Beyonder).',
-  'Reality Warping: Scarlet Witch hex theme — Battleworld creation.',
-  'Special Abilities: Demon summoning, combat skills (killed a lion in Doomwar).',
-  'Forms: Clearly separate Permanent vs Temporary vs Alternate versions.',
-  'God Emperor Doom: Secret Wars (2015) — Beyonders, Battleworld, defeat.',
-  'Weapons: Armor, Time Platform, Doombots, mystic artifacts.',
-  'Weaknesses: Pride, ego, obsession with Reed Richards.',
-  'Comparison Table: Standard 616 Doom vs God Emperor Doom.',
-  'Finale: Summarize why Doom is Marvels most versatile villain + Q&A.'
+  ['Saurabh','Intro: topic, group and professor.'],
+  ['Saurabh','Sensor = physical quantity to electrical signal.'],
+  ['Saurabh','Sensors in your phone: relatable examples.'],
+  ['Samar','Signal path: input, conditioning, ADC, digital system.'],
+  ['Samar','Classification tree: four ways to group sensors.'],
+  ['Samar','Active needs power. Passive makes its own signal.'],
+  ['Parth','Analog is continuous, digital is 0/1. Point at the waves.'],
+  ['Parth','Temperature: thermocouple, thermistor, RTD, IR.'],
+  ['Parth','Thermocouple diagram: Seebeck effect, hot and cold junction.'],
+  ['Sairaj','Pressure (strain gauge diagram) and proximity.'],
+  ['Sairaj','Light (400-700 nm) and motion (PIR, 5-20 m).'],
+  ['Rupesh','Humidity 0-100% RH, gas sensors CO2/CO/NOx/O3.'],
+  ['All','Quiz: let the audience click an option.'],
+  ['Rupesh','Selection criteria and future trends.'],
+  ['All','Dr. Doom Thank You finale + Q&A.']
 ];
 
 function applyTheme(s){
-  const ac=s.dataset.ac||'#00ff88',lbl=s.dataset.label||'DR. DOOM';
+  const ac=s.dataset.ac||'#00ff88',lbl=s.dataset.lbl||'DR. DOOM';
   document.documentElement.style.setProperty('--ac',ac);
-  badge.textContent=lbl;
-  badge.style.borderColor=ac;badge.style.color=ac;
-  aur.style.background=`radial-gradient(42% 42% at 20% 28%,${ac}28,transparent),radial-gradient(38% 38% at 82% 72%,rgba(232,201,138,.12),transparent)`;
+  badge.textContent=lbl;badge.style.borderColor=ac;badge.style.color=ac;
+  aur.style.background=`radial-gradient(42% 42% at 20% 28%,${ac}2c,transparent),radial-gradient(38% 38% at 80% 72%,rgba(232,201,138,.12),transparent)`;
 }
 
 function ui(){
@@ -616,13 +570,14 @@ function ui(){
   applyTheme(S[cur]);
 }
 
+let rings=[];
 function go(n){
   if(lock||n<0||n>=N||n===cur)return;
   lock=true;S[cur].classList.remove('on');cur=n;ui();
-  setTimeout(()=>{
-    S[n].classList.add('on');
-    burst(S[n].dataset.ac||'#00ff88');
-  },220);
+  const ac=S[n].dataset.ac||'#00ff88';
+  rings.push({x:W/2,y:H/2,r:10,a:1,c:ac});
+  burst(W/2,H/2,ac,90);
+  setTimeout(()=>S[n].classList.add('on'),210);
   setTimeout(()=>lock=false,950);
 }
 const nx=()=>go(cur+1),pv=()=>go(cur-1);
@@ -638,12 +593,12 @@ addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)d<0?nx():pv()});
 addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>40)e.deltaY>0?nx():pv()},{passive:true});
 
-/* Presenter Mode (Press P) */
+/* Presenter Mode (P) */
 var t0=0,tm;
 function pn(){
   const p=document.getElementById('pres');if(!p)return;
-  const e=t0?Math.floor((Date.now()-t0)/1000):0;
-  p.innerHTML=`<div class="t">${String(e/60|0).padStart(2,'0')}:${String(e%60).padStart(2,'0')}</div>Slide <b>${cur+1}/${N}</b><p style="margin-top:.5em">${NOTES[cur]||''}</p>`;
+  const n=NOTES[cur]||['-','-'],e=t0?Math.floor((Date.now()-t0)/1000):0;
+  p.innerHTML=`<div class="t">${String(e/60|0).padStart(2,'0')}:${String(e%60).padStart(2,'0')}</div>Slide <b>${cur+1}/${N}</b> · bolega: <b>${n[0]}</b><p style="margin-top:.5em">${n[1]}</p><p style="color:var(--mut);margin-top:.5em">Agla: ${(NOTES[cur+1]||['-','end'])[0]}</p>`;
 }
 addEventListener('keydown',e=>{
   if(e.key==='p'||e.key==='P'){
@@ -652,31 +607,55 @@ addEventListener('keydown',e=>{
   }
 });
 
-/* Canvas Marvel Effects */
+/* Quiz Sparks */
+document.querySelectorAll('.q button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.c){b.classList.add('ok');const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,'#00ff88',45)}
+  else b.classList.add('no');
+});
+
+/* 3D Card Tilt & Shine */
+addEventListener('mousemove',e=>{
+  M.x=e.clientX;M.y=e.clientY;M.on=true;
+  document.querySelectorAll('.card').forEach(c=>{
+    const r=c.getBoundingClientRect();
+    if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){
+      const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px');
+      c.style.transform=`perspective(900px) rotateX(${y*-10}deg) rotateY(${x*10}deg) translateY(-6px)`;
+    } else c.style.transform='';
+  });
+});
+
+/* Heavy Canvas VFX Engine */
 const bg=document.getElementById('bg'),b=bg.getContext('2d'),fx=document.getElementById('fx'),f=fx.getContext('2d');
 let W,H,P=[],sparks=[],M={x:innerWidth/2,y:innerHeight/2,on:false};
 function rs(){
   W=bg.width=fx.width=innerWidth;H=bg.height=fx.height=innerHeight;
-  P=Array.from({length:Math.min(100,W/16|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2,v:.25+Math.random()*.7,o:.15+Math.random()*.45}));
+  P=Array.from({length:Math.min(115,W/15|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.2,v:.3+Math.random()*.8,o:.15+Math.random()*.45}));
 }
 rs();addEventListener('resize',rs);
-addEventListener('mousemove',e=>{
-  M.x=e.clientX;M.y=e.clientY;M.on=true;
-  const c=e.target.closest&&e.target.closest('.card');
-  if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}
-});
 
-function burst(col){
-  for(let i=0;i<65;i++){
-    const a=Math.random()*6.28,s=Math.random()*7+2;
-    sparks.push({x:W/2,y:H/2,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:i%3?col:'#ffffff',sz:2.2});
+function burst(x,y,col,cnt=60){
+  for(let i=0;i<cnt;i++){
+    const a=Math.random()*6.28,s=Math.random()*8+2;
+    sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:i%3?col:'#ffffff',sz:2.4});
   }
 }
 
+function lightning(col){
+  if(Math.random()>.08)return;
+  let x=Math.random()*W,y=0;
+  f.save();f.strokeStyle=col;f.shadowColor=col;f.shadowBlur=18;f.lineWidth=2;f.beginPath();f.moveTo(x,y);
+  for(let i=0;i<9;i++){x+=(Math.random()-.5)*90;y+=H/9;f.lineTo(x,y)}
+  f.stroke();f.restore();
+}
+
+const bug={x:innerWidth/2,y:innerHeight/2,h:-1.2,p:0};
+const ad=a=>Math.atan2(Math.sin(a),Math.cos(a));
+
 function loop(){
-  b.clearRect(0,0,W,H);
-  const ac=S[cur].dataset.ac||'#00ff88',mv=S[cur].dataset.marvel;
-  b.fillStyle=ac;
+  const ac=S[cur].dataset.ac||'#00ff88',mv=S[cur].dataset.mv;
+  b.clearRect(0,0,W,H);b.fillStyle=ac;
   for(const p of P){
     p.y+=p.v;if(p.y>H){p.y=-5;p.x=Math.random()*W}
     b.globalAlpha=p.o;b.beginPath();b.arc(p.x,p.y,p.r,0,6.28);b.fill();
@@ -684,28 +663,50 @@ function loop(){
   b.globalAlpha=1;
 
   f.clearRect(0,0,W,H);
-  // Dr. Strange Portal Sparks on Slide 3
+
+  // Expanding Shockwave Rings on Slide Transition
+  rings=rings.filter(r=>r.a>0.02);
+  for(const r of rings){
+    r.r+=28;r.a*=.91;
+    f.save();f.strokeStyle=r.c;f.globalAlpha=r.a;f.lineWidth=4;f.shadowColor=r.c;f.shadowBlur=22;
+    f.beginPath();f.arc(r.x,r.y,r.r,0,6.28);f.stroke();f.restore();
+  }
+
+  // Dr. Strange Portal Sparks (Slide 4)
   if(mv==='strange'){
-    const t=performance.now()/1000,cx=W*.82,cy=H*.34,rad=Math.min(W,H)*.16;
-    f.save();f.strokeStyle='#ff9900';f.shadowColor='#ff6600';f.shadowBlur=18;f.lineWidth=2;
-    for(let i=0;i<18;i++){
-      const a=t*2.2+i*(6.28/18),x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad;
-      f.beginPath();f.moveTo(x,y);f.lineTo(x+Math.cos(a+1.2)*14,y+Math.sin(a+1.2)*14);f.stroke();
+    const t=performance.now()/1000,cx=W*.83,cy=H*.3,rad=Math.min(W,H)*.16;
+    f.save();f.strokeStyle='#ff9900';f.shadowColor='#ff6600';f.shadowBlur=18;f.lineWidth=2.2;
+    for(let i=0;i<22;i++){
+      const a=t*2.8+i*(6.28/22),x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad;
+      f.beginPath();f.moveTo(x,y);f.lineTo(x+Math.cos(a+1.3)*16,y+Math.sin(a+1.3)*16);f.stroke();
     }
     f.restore();
   }
-  // Doom / Scarlet Witch Energy Wave on Slide 1, 8, 15
-  if(mv==='doom'||mv==='scarlet'||mv==='goddoom'){
+
+  // Thor & Dr. Doom Lightning
+  if(mv==='thor')lightning('#5ce1ff');
+  if(mv==='doomfinal')lightning('#00ff88');
+
+  // Energy Oscilloscope Wave on Scarlet Witch & Dr. Doom Finale
+  if(mv==='scarlet'||mv==='doomfinal'){
     const t=performance.now()/1000;
-    f.save();f.strokeStyle=ac;f.globalAlpha=.45;f.lineWidth=2;f.shadowColor=ac;f.shadowBlur=14;f.beginPath();
-    for(let x=0;x<=W;x+=8){
-      const e=Math.sin(x/W*Math.PI),y=H*.93+Math.sin(x*.015+t*3)*22*e;
+    f.save();f.globalCompositeOperation='lighter';f.strokeStyle=ac;f.globalAlpha=.65;f.lineWidth=2.2;f.shadowColor=ac;f.shadowBlur=16;f.beginPath();
+    for(let x=0;x<=W;x+=6){
+      const e=Math.sin(x/W*Math.PI),y=H*.91+Math.sin(x*.014+t*2.8)*28*e+Math.sin(x*.04-t*3.5)*9*e;
       x?f.lineTo(x,y):f.moveTo(x,y);
     }
     f.stroke();f.restore();
   }
 
-  // Sparks burst
+  // Glowing Energy Cursor
+  if(M.on){
+    const dx=(M.x-bug.x)*.28,dy=(M.y-bug.y)*.28;bug.x+=dx;bug.y+=dy;
+    f.save();f.strokeStyle=ac;f.shadowColor=ac;f.shadowBlur=14;f.lineWidth=1.8;
+    f.beginPath();f.arc(bug.x,bug.y,11,0,6.28);f.stroke();
+    f.fillStyle='#fff';f.beginPath();f.arc(M.x,M.y,3,0,6.28);f.fill();f.restore();
+  }
+
+  // Sparks
   f.globalCompositeOperation='lighter';
   sparks=sparks.filter(p=>p.l>0);
   for(const p of sparks){
